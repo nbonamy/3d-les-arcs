@@ -1,0 +1,17 @@
+[
+  { "name": "Mont Blanc", "at": [4252,29208], "altitude": 4807 },
+  { "name": "Dôme du Goûter", "at": [2601,30324], "altitude": 4301 },
+  { "name": "Mont Valezan", "at": [7183,10428], "altitude": 2890 },
+  { "name": "Aiguille du Clapet", "at": [911,10357], "altitude": 2617 },
+  { "name": "Bec Rouge", "at": [7076,5410], "altitude": 2514 },
+  { "name": "Pointe du Fond Blanc", "at": [425,1294], "altitude": 2481 },
+  { "name": "Aiguille Rouge", "at": [3029,-2004], "altitude": 3226 },
+  { "name": "Mont Pourri", "at": [3919,-4661], "altitude": 3779 },
+  { "name": "Aiguille Grive", "at": [-465,-2277], "altitude": 2732 },
+  { "name": "Aiguille Rousse", "at": [-1045,-3036], "altitude": 2488 },
+  { "name": "Sommet de Bellecôte", "at": [-2174,-8611], "altitude": 3415 },
+  { "name": "Mont Jovet", "at": [-13177,-8301], "altitude": 2553 },
+  { "name": "La Pierra Menta", "at": [-12370,7561], "altitude": 2709 },
+  { "name": "Le Roignais", "at": [-9454,8133], "altitude": 2993 },
+  { "name": "Pointe de la Terrasse", "at": [-6655,11153], "altitude": 2881 }
+]

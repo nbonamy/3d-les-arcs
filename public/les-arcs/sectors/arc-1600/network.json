@@ -1,0 +1,36 @@
+{
+  "nodes": {
+    "arc-1600/mont-blanc-top": ["belvedere",19],
+    "arc-1600/mont-blanc-fork": ["mont-blanc",0],
+    "arc-1600/cachette-top": ["belvedere",62],
+    "arc-1600/stade": ["arpette",96],
+    "arc-1600/pierre-blanche": ["arpette",112],
+    "arc-1600/plan-devin": ["plan-devin",13],
+    "arc-1600/chairs": ["plan-devin",21],
+    "arc-1600/cachette-load": [-1234,2915],
+    "arc-1600/mont-blanc-load": [-1193,2909],
+    "arc-1600/clair-blanc-join": ["clair-blanc",14]
+  },
+  "edges": [
+    { "id":"arc-1600/mont-blanc-exit", "from":"arc-1600/mont-blanc-top", "to":"arc-1600/mont-blanc-fork", "piste":"arc-1600/belvedere-3", "width":24, "path":[["belvedere",20,28]] },
+    { "id":"arc-1600/belvedere-high", "from":"arc-1600/mont-blanc-fork", "to":"arc-1600/cachette-top", "piste":"arc-1600/belvedere-3", "width":24, "path":[["belvedere",30,61]] },
+    { "id":"arc-1600/belvedere", "from":"arc-1600/cachette-top", "to":"hub/belvedere-arpette", "piste":"arc-1600/belvedere-3", "width":27, "path":[["belvedere",63,94]] },
+    { "id":"arc-1600/cachette-high", "from":"arc-1600/cachette-top", "to":"arc-1600/stade", "piste":"arc-1600/cachette", "width":38, "path":[["cachette",1,13]] },
+    { "id":"arc-1600/cachette-low", "from":"arc-1600/stade", "to":"arc-1600/plan-devin", "piste":"arc-1600/cachette", "width":42, "path":[["cachette",15,16]] },
+    { "id":"arc-1600/arpette-forest", "from":"hub/belvedere-arpette", "to":"arc-1600/stade", "piste":"arc-1600/arpette-1", "width":25, "path":[["arpette",64,95]] },
+    { "id":"arc-1600/arpette-low", "from":"arc-1600/stade", "to":"arc-1600/pierre-blanche", "piste":"arc-1600/arpette-1", "width":23, "path":[["arpette",97,111]] },
+    { "id":"arc-1600/mont-blanc-high", "from":"arc-1600/mont-blanc-fork", "to":"arc-1600/pierre-blanche", "piste":"arc-1600/mont-blanc", "width":30, "path":[["mont-blanc",1,63]] },
+    { "id":"arc-1600/mont-blanc-low", "from":"arc-1600/pierre-blanche", "to":"arc-1600/plan-devin", "piste":"arc-1600/mont-blanc", "width":27, "path":[["mont-blanc",65,67],["plan-devin",1,12]] },
+    { "id":"arc-1600/front", "from":"arc-1600/plan-devin", "to":"arc-1600/chairs", "piste":"arc-1600/mont-blanc", "width":43, "path":[["plan-devin",14,20]] },
+    { "id":"arc-1600/to-cachette", "from":"arc-1600/chairs", "to":"arc-1600/cachette-load", "piste":null, "width":19, "path":[["plan-devin",22,24]] },
+    { "id":"arc-1600/to-mont-blanc", "from":"arc-1600/chairs", "to":"arc-1600/mont-blanc-load", "piste":null, "width":16, "path":[[-1189,2891]] },
+    { "id":"arc-1600/fond-blanc", "from":"hub/fond-blanc", "to":"arc-1600/clair-blanc-join", "piste":"arc-1600/fond-blanc", "width":28, "path":[["fond-blanc-haut",1,10],["fond-blanc",1,9],["fond-blanc-bas",1,2]] },
+    { "id":"arc-1600/clair-blanc", "from":"hub/clair-blanc", "to":"arc-1600/clair-blanc-join", "piste":"arc-1600/clair-blanc", "width":31, "path":[["clair-blanc",1,13]] },
+    { "id":"arc-1600/clair-blanc-low", "from":"arc-1600/clair-blanc-join", "to":"hub/arpette-2", "piste":"arc-1600/clair-blanc", "width":27, "path":[["clair-blanc",15]] }
+  ],
+  "lifts": [
+    { "id":"arc-1600/ts-cachette", "from":"arc-1600/cachette-load", "to":"arc-1600/cachette-top", "exit":"arc-1600/belvedere" },
+    { "id":"arc-1600/ts-mont-blanc", "from":"arc-1600/mont-blanc-load", "to":"arc-1600/mont-blanc-top", "exit":"arc-1600/mont-blanc-exit" },
+    { "id":"arc-1600/ts-arpette", "from":"hub/arpette-load", "to":"hub/arpette-top", "exit":"arc-1800/arpette-exit" }
+  ]
+}

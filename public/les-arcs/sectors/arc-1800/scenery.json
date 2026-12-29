@@ -1,0 +1,14 @@
+{
+  "villages": [[-1856,453,154],[-2250,316,238]],
+  "landmarks": [
+    { "name":"Panorama de Carreley", "type":"picnic", "at":[-178,49], "model":"panorama", "front":85, "clearance":11 },
+    { "name":"L’Arpette", "type":"hut", "at":[-952,897], "model":"arpette", "front":41, "clearance":18 },
+    { "name":"Altiport", "type":"hut", "at":[-819,784], "model":"altiport", "front":338, "clearance":14 },
+    { "name":"Edenarc", "type":"village", "at":[-1803,410], "model":"monarques", "front":187, "clearance":59 }
+  ],
+  "features": [
+    { "at":[-174.5,4], "model":"letters", "front":94, "clearance":7 },
+    { "at":[-1906,431], "model":"hotel", "front":252, "clearance":28 },
+    { "at":[-1832,511], "model":"souverains", "front":166, "clearance":45 }
+  ]
+}

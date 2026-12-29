@@ -1,0 +1,24 @@
+{
+  "sectors": { "arc-1600": "Arc 1600", "arc-1800": "Arc 1800" },
+  "pistes": {
+    "arc-1600/belvedere-3": { "name": "Belvédère 3", "colour": "blue" },
+    "arc-1600/arpette-1": { "name": "Arpette 1", "colour": "blue" },
+    "arc-1600/mont-blanc": { "name": "Mont Blanc", "colour": "blue" },
+    "arc-1600/cachette": { "name": "Cachette", "colour": "red" },
+    "arc-1600/clair-blanc": { "name": "Clair Blanc", "colour": "red" },
+    "arc-1600/fond-blanc": { "name": "Fond Blanc", "colour": "black" },
+    "arc-1800/belvedere-2": { "name": "Belvédère 2", "colour": "blue" },
+    "arc-1800/arpette-2": { "name": "Arpette 2", "colour": "blue" },
+    "arc-1800/arpette-3": { "name": "Arpette 3", "colour": "blue" },
+    "arc-1800/chantel": { "name": "Chantel", "colour": "blue" },
+    "arc-1800/frettes": { "name": "Col des Frettes", "colour": "red" },
+    "arc-1800/froide-fontaine": { "name": "Froide Fontaine", "colour": "red" },
+    "arc-1800/carreley": { "name": "Carreley", "colour": "red" }
+  },
+  "lifts": {
+    "arc-1600/ts-cachette": { "name": "Cachette", "source": "cachette" },
+    "arc-1600/ts-mont-blanc": { "name": "Mont-Blanc", "source": "mont-blanc" },
+    "arc-1600/ts-arpette": { "name": "Arpette", "source": "arpette" },
+    "arc-1800/ts-carreley": { "name": "Carreley", "source": "carreley" }
+  }
+}

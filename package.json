@@ -1,0 +1,26 @@
+{
+  "name": "3d-les-arcs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5196 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port 4196 --strictPort",
+    "map": "node tools/map.js",
+    "build": "node tools/map.js --check && vite build",
+    "test": "node --test 'tests/**/*.test.js'",
+    "test:browser": "node tests/browser.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@nbonamy/3d": "git+https://github.com/nbonamy/3d.git#61253369e44eceece749866843704f3fc2696406",
+    "@nbonamy/3d-engine-snow": "git+https://github.com/nbonamy/3d-engine-snow.git#d9e4825f9b8fce743f80db81d4b938246da37fdf",
+    "@nbonamy/3d-snow-sim": "file:../3d-snow-sim",
+    "three": "0.187.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "vite": "^8.4.2"
+  }
+}

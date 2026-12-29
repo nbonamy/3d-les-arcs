@@ -1,0 +1,12 @@
+{
+  "villages": [[-1310,2840,205],[-1140,2990,152]],
+  "landmarks": [
+    { "name":"L’Envol de Cachette", "type":"picnic", "at":[-370,1384], "model":"envol", "front":302, "clearance":11 },
+    { "name":"La Cascade", "type":"village", "at":[-1295,2853], "model":"cascade", "front":27, "clearance":56 },
+    { "name":"Les Trois Arcs", "type":"village", "at":[-1227,2982], "model":"trois-arcs", "front":193, "clearance":31 }
+  ],
+  "features": [
+    { "at":[-1104,3009], "model":"roc", "front":242, "clearance":36 },
+    { "at":[-1345,2834], "model":"galerie", "front":88, "clearance":28 }
+  ]
+}

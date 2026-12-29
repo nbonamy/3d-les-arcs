@@ -1,0 +1,13 @@
+{
+  "nodes": {
+    "hub/arpette-load": [-1093,536],
+    "hub/belvedere-arpette": ["belvedere",95],
+    "hub/arpette-junction": ["belvedere",111],
+    "hub/arpette-top": ["arpette-sortie",2],
+    "hub/fond-blanc": ["arpette-haut",0],
+    "hub/clair-blanc": ["arpette-haut",2],
+    "hub/arpette-2": ["arpette",35]
+  },
+  "edges": [],
+  "lifts": []
+}
