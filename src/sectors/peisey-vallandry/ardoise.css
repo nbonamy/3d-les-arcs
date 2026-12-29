@@ -1,0 +1,12 @@
+/* Register the six selection bands to the lettering on the Vallandry
+   chalkboard. The row centres run from 30% to 76% of its height. */
+#lunch #ardoise button {
+  height: 9.2%;
+  margin-top: calc(-1.3% - var(--chalk-row) * 1.11%);
+}
+#ardoise button:nth-child(1) { --chalk-row: 0 }
+#ardoise button:nth-child(2) { --chalk-row: 1 }
+#ardoise button:nth-child(3) { --chalk-row: 2 }
+#ardoise button:nth-child(4) { --chalk-row: 3 }
+#ardoise button:nth-child(5) { --chalk-row: 4 }
+#ardoise button:nth-child(6) { --chalk-row: 5 }

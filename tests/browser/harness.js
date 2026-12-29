@@ -13,6 +13,14 @@ function observe() {
   const set = WeakMap.prototype.set
   WeakMap.prototype.set = function (r, value) {
     const result = set.call(this, r, value)
+    if (r?.course?.id === 'cachette-race' && r.ride === 'board' && !r.course.network) {
+      // The board track is bound to the time-trial rider on the first frame.
+      WeakMap.prototype.set = set
+      window.readRace = () => {
+        const { s, x, speed, heading, turn, air, blocked, hits, landings, points, finished } = r
+        return { s, x, speed, heading, turn, air, blocked, hits, landings, points, finished }
+      }
+    }
     if (value?.boardings === 0 && value.lifts instanceof Set && r?.course?.network) {
       WeakMap.prototype.set = set
       const $ = id => document.querySelector(id)
@@ -24,7 +32,8 @@ function observe() {
           name: $('#piste').hidden ? null : $('#piste span:last-child').textContent,
           colour: $('#piste span').dataset.colour,
           prompt: $('#board').hidden ? '' : $('#board span').textContent,
-          sector: $('#gates').textContent,
+          sector: $('#run-caption').textContent.replace(/ · $/, ''),
+          gates: $('#run-stat').textContent,
         }
       }
     }
@@ -58,6 +67,12 @@ export async function localContext(browser, options = {}) {
         contentType: 'text/javascript',
         body: 'export function analytics(id) { window.testGameId = id; return null }',
       })
+    }
+    if (req.method() === 'HEAD') {
+      // A static host has no relay. Leave out the local room header so
+      // multiplayer uses the packaged, same-browser SharedWorker.
+      mocks.push('HEAD ' + pathname)
+      return route.fulfill({ status: 200, body: '' })
     }
     if (req.method() !== 'GET' || /^(\/api\/|\/scores|\/les-arcs-room)/.test(pathname)) {
       mocks.push(pathname)

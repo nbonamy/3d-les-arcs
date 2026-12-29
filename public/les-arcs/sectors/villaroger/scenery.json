@@ -1,0 +1,25 @@
+{
+  "villages": [[4174,2772,83],[4390,2566,90],[4982,1484,62]],
+  "landmarks": [
+    { "name":"Cabanes de Villaroger", "type":"picnic", "at":[2575,1566], "model":"cabanes", "front":160, "clearance":11 },
+    { "name":"Le Solliet", "type":"hut", "at":[3288,2087], "model":"solliet", "front":210, "clearance":18 },
+    { "name":"La Ferme", "type":"village", "at":[4163,2787], "model":"ferme", "front":208, "clearance":15 },
+    { "name":"Le Pré", "type":"village", "at":[4205,2733], "model":"accueil", "front":143, "clearance":12 }
+  ],
+  "features": [
+    { "at":[3315,2091], "model":"grange", "front":300, "clearance":9 },
+    { "at":[3256,2007], "model":"mazot", "front":158, "clearance":6 },
+    { "at":[4158,2774], "model":"st-jean", "front":211, "clearance":6 },
+    { "at":[4188,2771], "model":"chalet", "front":207, "clearance":10 },
+    { "at":[4192,2782], "model":"grange", "front":210, "clearance":9 },
+    { "at":[4211,2781], "model":"chalet", "front":214, "clearance":10 },
+    { "at":[4132,2795], "model":"lodge", "front":110, "clearance":12 },
+    { "at":[4305,2707], "model":"mazot", "front":306, "clearance":6 },
+    { "at":[4468,2545], "model":"st-michel", "front":40, "clearance":8 },
+    { "at":[4381,2573], "model":"grange", "front":127, "clearance":9 },
+    { "at":[4362,2574], "model":"chalet", "front":49, "clearance":10 },
+    { "at":[4337,2587], "model":"grange", "front":50, "clearance":9 },
+    { "at":[4952,1501], "model":"chalet", "front":75, "clearance":10 },
+    { "at":[4980,1514], "model":"grange", "front":346, "clearance":9 }
+  ]
+}

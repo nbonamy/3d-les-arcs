@@ -4,14 +4,14 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
-from terrain import MAP, SUN, Relief, sat
+from terrain import MAP, RESOLUTION, SUN, Relief, sat
 
 
 def albedo(model):
     # The Snow Sim sampler is linear over the pistes, then compresses the
     # whole skyline into its outer ring. Invert that projection at texel centres.
     cx, cy, width, focus, bend = MAP
-    pixels = 3072
+    pixels = RESOLUTION
     axis = (np.arange(pixels, dtype="f") + .5 - pixels / 2) * width / pixels
     d = np.maximum(0, abs(axis) - focus)
     axis += np.sign(axis) * d**2 / (bend - d)
@@ -52,22 +52,21 @@ def albedo(model):
 
 
 def guide(model):
-    # Orthographic survey render viewed from the north-west. World space is
-    # compressed behind the ridge only, leaving the marked ski area unchanged.
+    # Invert src/projection.js at each column. Only the distant backdrop
+    # behind Grand Col uses additional foreshortening.
     w, h = 2000, 1200
-    across = ((np.arange(w) + .5) / w - .65) * 4450
-    depth = np.arange(-3360, 2650, 2)[:, None]
-    e = (-.36 * across + .933 * depth) / (.36**2 + .933**2)
-    n = (-.933 * across - .36 * depth) / (.36**2 + .933**2)
+    across = np.tan(((np.arange(w) + .5) / w - .5) * 1.86) * 4810
+    depth = np.arange(-8032, 6400, 4)[:, None]
+    e = (-.82 * across + .572 * depth) / (.82**2 + .572**2)
+    n = (-.572 * across - .82 * depth) / (.82**2 + .572**2)
     z = model.ground(e, n)
     trees = model.trees(e, n, z)
-    height = .50 * np.minimum(depth, 150) + .94 * (z - 2100)
-    # Approximate the skyline with decreasing scale beyond the watershed.
-    height += .09 * np.maximum(0, depth - 150)
-    pos = (.29 - height / 3000) * h
+    height = .54 * np.minimum(depth, 3920) + .66 * (z - 2100)
+    height -= .075 * np.maximum(0, depth - 3920)
+    pos = (.47 - (height + .38 * np.maximum(-height - 1800, 0)) / 6840) * h
     rng = np.random.default_rng(73700)
     grain = rng.standard_normal(z.shape, dtype="f")
-    along, right = np.gradient(z, 2, 4450/w)
+    along, right = np.gradient(z, 4, across)
     slope = np.hypot(along, right)
     light = sat((.56 + .4 * along + .69 * right) / np.hypot(1, slope))
     rock = sat((slope - .57 + .09 * grain) * 4)
@@ -78,9 +77,9 @@ def guide(model):
     town = Image.new("L", (w, len(depth)))
     draw = ImageDraw.Draw(town)
     for x, y, _, length, width, *_ in json.loads(Path("public/les-arcs/valley.json").read_text()):
-        u = (.65 + (-.36 * x - .933 * y) / 4450) * w
-        v = (3360 + .933 * x - .36 * y) / 2
-        a, b = length / 5, width / 4
+        u = (.5 + np.arctan((-.82*x - .572*y)/4810) / 1.86) * w
+        v = (8032 + .572*x - .82*y) / 4
+        a, b = length / 11, width / 8
         draw.rectangle((u-a, v-b, u+a, v+b), fill=255, outline=145)
     houses = np.asarray(town) / 255
     # Each column holds the visible profile. Discard faces hidden by a closer ridge.
@@ -94,7 +93,7 @@ def guide(model):
         colour += (cliff + 94 * light - colour) * rock
         colour += (forest + light * 55 + grain * 27 - colour) * wood
         colour += (building - colour) * houses
-        colour += (209 - colour) * .47 * sat((depth - 150) / 2200)
+        colour += (208 - colour) * .65 * sat((depth - 3790) / 1800)
         for col in range(w):
             valid = visible[:, col]
             output[:, col, ch] = np.interp(y, pos[valid, col][::-1], colour[valid, col][::-1], left=sky).clip(0, 255)

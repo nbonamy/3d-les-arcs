@@ -17,7 +17,7 @@ export function checkSites(sector, draw, names) {
       assert.ok([px, y, pn].every(Number.isFinite), site.model)
       const hit = graph.locate(px, pn)
       assert.ok(!hit || hit.distance > hit.edge.width / 2 + 1, site.model + ' on ' + hit?.edge.id)
-      assert.equal(graph.boarding(px, pn), null)
+      assert.ok(!graph.boarding(px, pn), site.model + ' in queue')
       if (ground(x, z) >= y) rooted = true
     }
     const builder = {

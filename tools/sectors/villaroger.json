@@ -1,0 +1,28 @@
+{
+  "pistes": [
+    {"id":"glisse-villaroger","name":"1ère Glisse Villaroger","colour":"green","paths":["azure-snow"]},
+    {"id":"les-lys","name":"Les Lys","colour":"blue","paths":["e85954","37dfd6","163ade","fdd182",["887701",4,90],"84f2fd","d73fe6","5c0efb","7d20bc","4811b6"]},
+    {"id":"rhonaz","name":"Rhonaz","colour":"blue","paths":["865223"]},
+    {"id":"villaroger","name":"Villaroger","colour":"blue","paths":["fa8e47","cd7038","33e8d6"]},
+    {"id":"aiguille-rouge","name":"Aiguille Rouge","colour":"red","paths":["f14359","f820a9","9a40b3","3683b0","b75235","7aa4d1","65af85","e19e1c"]},
+    {"id":"sollieres","name":"Sollières","colour":"red","paths":["33fbab",["afa2f4",0,4]]},
+    {"id":"solliet","name":"Solliet","colour":"black","paths":["19aa90"]}
+  ],
+  "lifts": [
+    {"id":"tc-villaroger","name":"Villaroger","source":"e86621","type":"gondola","seats":10},
+    {"id":"ts-droset","name":"Droset","source":"06866b","type":"chair_lift","seats":4,"fixed":true},
+    {"id":"tk-rhonaz","name":"Rhonaz","source":"4d864d","type":"platter","seats":1},
+    {"id":"fil-azure","name":"Azuré","source":"azure-lift","type":"rope_tow"}
+  ],
+  "links": ["105c59","f793f1","b179d0","d556df","a6fd88","683710"],
+  "extra": {
+    "azure-snow": {
+      "points": [[2566,1466],[2568.5,1476.5],[2571,1487],[2576.5,1495],[2582,1503],[2597,1512]],
+      "source": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/230214_apara21_villaroger_73.pdf#page=7"
+    },
+    "azure-lift": {
+      "points": [[2581,1498],[2578,1462]],
+      "source": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/230214_apara21_villaroger_73.pdf#page=6"
+    }
+  }
+}

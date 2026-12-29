@@ -1,14 +1,22 @@
 {
-  "villages": [[-1856,453,154],[-2250,316,238]],
+  "villages": [[-1856,453,154],[-2250,316,238],[-2371,593,145],[-2360,-135,108]],
   "landmarks": [
     { "name":"Panorama de Carreley", "type":"picnic", "at":[-178,49], "model":"panorama", "front":85, "clearance":11 },
-    { "name":"L’Arpette", "type":"hut", "at":[-952,897], "model":"arpette", "front":41, "clearance":18 },
-    { "name":"Altiport", "type":"hut", "at":[-819,784], "model":"altiport", "front":338, "clearance":14 },
-    { "name":"Edenarc", "type":"village", "at":[-1803,410], "model":"monarques", "front":187, "clearance":59 }
+    { "name":"L’Arpette", "type":"hut", "at":[-955,899], "model":"arpette", "front":41, "clearance":18 },
+    { "name":"Altiport", "type":"hut", "at":[-819,784], "model":"altiport", "front":109, "clearance":14 },
+    { "name":"Edenarc", "type":"village", "at":[-1803,410], "model":"monarques", "front":187, "clearance":59 },
+    { "name":"Galerie des Minéraux", "type":"picnic", "at":[-1199,-766], "model":"mineraux", "front":223, "clearance":14 },
+    { "name":"La Folie Douce", "type":"hut", "at":[-1947,180], "model":"folie", "front":169, "clearance":32 },
+    { "name":"Chalet Grillette", "type":"hut", "at":[-1739,-412], "model":"grillette", "front":149, "clearance":18 },
+    { "name":"La Piscine", "type":"village", "at":[-2312,279], "model":"piscine", "front":215, "clearance":42 },
+    { "name":"L’Aiguille Grive", "type":"village", "at":[-2355,-137], "model":"grive", "front":126, "clearance":69 },
+    { "name":"Hôtel du Golf", "type":"village", "at":[-2371,593], "model":"golf", "front":145, "clearance":64 }
   ],
   "features": [
     { "at":[-174.5,4], "model":"letters", "front":94, "clearance":7 },
     { "at":[-1906,431], "model":"hotel", "front":252, "clearance":28 },
-    { "at":[-1832,511], "model":"souverains", "front":166, "clearance":45 }
+    { "at":[-1832,511], "model":"souverains", "front":166, "clearance":45 },
+    { "at":[-1902,78], "model":"loupe", "front":119, "clearance":6 },
+    { "at":[-2105,197], "model":"fourmi", "front":198, "clearance":7 }
   ]
 }

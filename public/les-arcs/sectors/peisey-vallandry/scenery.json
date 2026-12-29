@@ -1,0 +1,25 @@
+{
+  "villages": [[-3662,-1540,170],[-3610,-2140,190],[-3417,-2497,120],[-4200,-2460,195],[-4380,-2190,160]],
+  "landmarks": [
+    { "name":"Muséum des animaux de montagne", "type":"hut", "at":[-1767,-2101], "model":"museum", "front":40, "clearance":13 },
+    { "name":"Balcon sur la Vanoise", "type":"picnic", "at":[-1667,-2460], "model":"belvedere", "front":22, "clearance":8 },
+    { "name":"Forêt de Mélèza", "type":"picnic", "at":[-2051,-2083], "model":"meleza", "front":65, "clearance":10 },
+    { "name":"Les 3 Saveurs", "type":"hut", "at":[-1986,-2525], "model":"saveurs", "front":64, "clearance":12 },
+    { "name":"Blanche Murée", "type":"hut", "at":[-1593,-938], "model":"blanche", "front":14, "clearance":15 },
+    { "name":"La Fragola di Neve", "type":"hut", "at":[-2392,-1372], "model":"fragola", "front":46, "clearance":15 },
+    { "name":"Le Kitz", "type":"hut", "at":[-3394,-2588], "model":"kitz", "front":83, "clearance":14 },
+    { "name":"Le Mont-Blanc", "type":"village", "at":[-3554,-1589], "model":"mont-blanc", "front":82, "clearance":21 },
+    { "name":"Les Mélèzes", "type":"village", "at":[-3628,-2210], "model":"melezes", "front":89, "clearance":20 }
+  ],
+  "features": [
+    { "at":[-2100,-2035], "model":"cone", "front":249, "clearance":6 },
+    { "at":[-2285,-2113], "model":"cone", "front":228, "clearance":6 },
+    { "at":[-3654,-1630], "model":"cret", "front":126, "clearance":26 },
+    { "at":[-3587,-1705], "model":"cimes", "front":102, "clearance":34 },
+    { "at":[-3581,-1314], "model":"neiges", "front":97, "clearance":18 },
+    { "at":[-3696,-2164], "model":"emmanuelle", "front":25, "clearance":22 },
+    { "at":[-3393,-2468], "model":"parchey", "front":57, "clearance":31 },
+    { "at":[-4200,-2472], "model":"trinite", "front":157, "clearance":18, "distant":true },
+    { "at":[-4352,-2103], "model":"chapelle", "front":244, "clearance":9 }
+  ]
+}

@@ -1,24 +1,26 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { localContext, output, shot, url } from './harness.js'
+import { graph } from '../../tools/mountain.js'
 import { saved } from './lap.js'
 
 export async function backup(browser, page) {
+  const sectors = Object.keys(graph.catalog.sectors).sort()
   await page.keyboard.press('b')
   await page.locator('#passport[open]').waitFor()
-  for (const id of ['postcards', 'tour', 'deux-arcs', 'rides']) {
+  for (const id of ['postcards', 'tour', 'grand-tour', 'deux-arcs', 'rides']) {
     assert.equal(await page.locator('[data-badge="' + id + '"]').getAttribute('class'), 'earned')
   }
   await page.locator('[data-badge="deux-arcs"]').scrollIntoViewIfNeeded()
   await shot(page, 'earned')
   await page.click('#passport [data-page="photos"]')
   await page.locator('#photo-grid button').first().waitFor()
-  assert.equal(await page.locator('#photo-grid button').count(), 2)
+  assert.equal(await page.locator('#photo-grid button').count(), sectors.length)
   await shot(page, 'album')
   await page.clock.resume()
   await page.goto(url + 'passport/')
   await page.locator('#export:enabled').waitFor()
-  assert.equal(await page.textContent('#count'), '2')
+  assert.equal(await page.textContent('#count'), String(sectors.length))
   const download = page.waitForEvent('download')
   await page.click('#export')
   const file = await download
@@ -27,7 +29,7 @@ export async function backup(browser, page) {
   await file.saveAs(path)
   const data = JSON.parse(await readFile(path, 'utf8'))
   assert.equal(data.format, 'les-arcs-passport-and-photos/v1')
-  assert.deepEqual(data.photos.map(p => p.sector).sort(), ['arc-1600', 'arc-1800'])
+  assert.deepEqual(data.photos.map(p => p.sector).sort(), sectors)
   const clean = await localContext(browser)
   try {
     const next = await clean.context.newPage()
@@ -44,12 +46,12 @@ export async function backup(browser, page) {
     assert.equal(await saved(next), null)
     await next.setInputFiles('#file', path)
     await next.locator('#review:not([hidden])').waitFor()
-    assert.equal(await next.locator('#grid input:checked').count(), 2)
+    assert.equal(await next.locator('#grid input:checked').count(), sectors.length)
     assert.match(await next.textContent('#badges'), /Deux Arcs/)
     await shot(next, 'import')
     await next.click('#apply')
     await next.locator('#status').filter({ hasText: 'Passport saved' }).waitFor()
-    assert.equal(await next.textContent('#count'), '2')
+    assert.equal(await next.textContent('#count'), String(sectors.length))
     const restored = await saved(next)
     assert.deepEqual(restored, JSON.parse(data.raw))
     assert.deepEqual(clean.errors, [])

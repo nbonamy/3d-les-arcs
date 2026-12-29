@@ -1,0 +1,1309 @@
+{
+  "sectors": {
+    "arc-1600": "Arc 1600",
+    "arc-1800": "Arc 1800",
+    "arc-2000": "Arc 2000",
+    "villaroger": "Villaroger",
+    "peisey-vallandry": "Peisey-Vallandry"
+  },
+  "counts": {
+    "pistes": 116,
+    "blacks": 17,
+    "lifts": 52
+  },
+  "starts": [
+    {
+      "id": "funiculaire",
+      "name": "Funiculaire",
+      "resort": "Arc 1600",
+      "altitude": 1614,
+      "departure": "arc-1600/bois-de-saule-0124c9-0",
+      "piste": "Bois de Saule",
+      "at": [
+        4157,
+        7540
+      ],
+      "lift": "arc-1600/funiculaire",
+      "type": "funicular"
+    },
+    {
+      "id": "arpette",
+      "name": "Arpette",
+      "resort": "Arc 1600",
+      "altitude": 2413,
+      "departure": "arc-1800/arpette-exit",
+      "piste": "Arpette 3",
+      "at": [
+        4735,
+        4493
+      ],
+      "lift": "arc-1600/ts-arpette",
+      "type": "chair_lift"
+    },
+    {
+      "id": "cachette",
+      "name": "Cachette",
+      "resort": "Arc 1600",
+      "altitude": 2171,
+      "departure": "arc-1600/belvedere",
+      "piste": "Belvédère 3",
+      "at": [
+        4379,
+        5692
+      ],
+      "lift": "arc-1600/ts-cachette",
+      "type": "chair_lift"
+    },
+    {
+      "id": "mont-blanc",
+      "name": "Mont-Blanc",
+      "resort": "Arc 1600",
+      "altitude": 2270,
+      "departure": "arc-1600/mont-blanc-exit",
+      "piste": "Belvédère 3",
+      "at": [
+        3762,
+        5725
+      ],
+      "lift": "arc-1600/ts-mont-blanc",
+      "type": "chair_lift"
+    },
+    {
+      "id": "clocheret",
+      "name": "Clocheret",
+      "resort": "Arc 1600",
+      "altitude": 2373,
+      "departure": "arc-1600/clapet-11eba9-0",
+      "piste": "Clapet",
+      "at": [
+        3951,
+        5183
+      ],
+      "lift": "arc-1600/ts-clocheret",
+      "type": "chair_lift"
+    },
+    {
+      "id": "combettes",
+      "name": "Combettes",
+      "resort": "Arc 1600",
+      "altitude": 1753,
+      "departure": "arc-1600/combettes-1c6d76-0",
+      "piste": "Combettes",
+      "at": [
+        4380,
+        7051
+      ],
+      "lift": "arc-1600/ts-combettes",
+      "type": "chair_lift"
+    },
+    {
+      "id": "millerette",
+      "name": "Millerette",
+      "resort": "Arc 1600",
+      "altitude": 1258,
+      "departure": "arc-1600/jardin-millerette-e80543-0",
+      "piste": "Jardin Millerette",
+      "at": [
+        4475,
+        8202
+      ],
+      "lift": "arc-1600/tk-millerette",
+      "type": "platter"
+    },
+    {
+      "id": "snowpark",
+      "name": "Snowpark",
+      "resort": "Arc 1600",
+      "altitude": 2231,
+      "departure": "arc-1600/fond-blanc-695e5d-0",
+      "piste": "Fond Blanc",
+      "at": [
+        4760,
+        5020
+      ],
+      "lift": "arc-1600/tk-snowpark",
+      "type": "drag_lift"
+    },
+    {
+      "id": "tommelet",
+      "name": "Tommelet",
+      "resort": "Arc 1600",
+      "altitude": 1669,
+      "departure": "arc-1600/link-ca073c-0",
+      "piste": "Front de neige",
+      "at": [
+        4660,
+        7189
+      ],
+      "lift": "arc-1600/tk-tommelet",
+      "type": "platter"
+    },
+    {
+      "id": "vezaille",
+      "name": "Vezaille",
+      "resort": "Arc 1600",
+      "altitude": 1815,
+      "departure": "arc-1600/vezaille-720f65-0",
+      "piste": "Vezaille",
+      "at": [
+        4571,
+        6738
+      ],
+      "lift": "arc-1600/tk-vezaille",
+      "type": "platter"
+    },
+    {
+      "id": "dahu",
+      "name": "Dahu",
+      "resort": "Arc 1800",
+      "altitude": 1807,
+      "departure": "arc-1800/link-access-dahu-chantel-1",
+      "piste": "Traversée 1",
+      "at": [
+        6489,
+        6070
+      ],
+      "lift": "arc-1800/dahu",
+      "type": "cable_car"
+    },
+    {
+      "id": "transarc-1",
+      "name": "Transarc 1",
+      "resort": "Arc 1800",
+      "altitude": 2106,
+      "departure": "peisey-vallandry/link-d78d05-0",
+      "piste": "Col du Grand Renard",
+      "at": [
+        6585,
+        4719
+      ],
+      "lift": "arc-1800/tc-transarc-1",
+      "type": "gondola"
+    },
+    {
+      "id": "transarc-2",
+      "name": "Transarc 2",
+      "resort": "Arc 1800",
+      "altitude": 2540,
+      "departure": "arc-1800/link-access-transarc-col-0",
+      "piste": "Col de la Chal",
+      "at": [
+        6337,
+        2899
+      ],
+      "lift": "arc-1800/tc-transarc-2",
+      "type": "gondola"
+    },
+    {
+      "id": "villards",
+      "name": "Villards",
+      "resort": "Arc 1800",
+      "altitude": 1826,
+      "departure": "arc-1800/minis-5828eb-0",
+      "piste": "Piste des Minis",
+      "at": [
+        6592,
+        5839
+      ],
+      "lift": "arc-1800/tc-villards",
+      "type": "gondola"
+    },
+    {
+      "id": "carreley",
+      "name": "Carreley",
+      "resort": "Arc 1800",
+      "altitude": 2383,
+      "departure": "arc-1800/carreley-exit",
+      "piste": "Arpette 3",
+      "at": [
+        5145,
+        4503
+      ],
+      "lift": "arc-1800/ts-carreley",
+      "type": "chair_lift"
+    },
+    {
+      "id": "vagere",
+      "name": "Vagère",
+      "resort": "Arc 1800",
+      "altitude": 2281,
+      "departure": "arc-1800/link-468ec8-0",
+      "piste": "Arpette 3",
+      "at": [
+        5521,
+        4579
+      ],
+      "lift": "arc-1800/ts-vagere",
+      "type": "chair_lift"
+    },
+    {
+      "id": "charmettoger",
+      "name": "Charmettoger",
+      "resort": "Arc 1800",
+      "altitude": 2123,
+      "departure": "peisey-vallandry/barmont-333f5c-5",
+      "piste": "Barmont",
+      "at": [
+        6617,
+        4600
+      ],
+      "lift": "arc-1800/ts-charmettoger",
+      "type": "chair_lift"
+    },
+    {
+      "id": "jardin-alpin",
+      "name": "Jardin Alpin",
+      "resort": "Arc 1800",
+      "altitude": 1769,
+      "departure": "arc-1800/charmettoger-85738e-2",
+      "piste": "Charmettoger",
+      "at": [
+        7243,
+        5932
+      ],
+      "lift": "arc-1800/ts-jardin-alpin",
+      "type": "chair_lift"
+    },
+    {
+      "id": "tapis-glisse",
+      "name": "1ère Glisse 1800",
+      "resort": "Arc 1800",
+      "altitude": 1715,
+      "departure": "arc-1800/glisse-villards-glisse-0",
+      "piste": "1ère Glisse 1800",
+      "at": [
+        6945,
+        6294
+      ],
+      "lift": "arc-1800/tapis-glisse",
+      "type": "magic_carpet"
+    },
+    {
+      "id": "fil-virages",
+      "name": "1ers Virages 1800",
+      "resort": "Arc 1800",
+      "altitude": 1830,
+      "departure": "arc-1800/virages-villards-virages-0",
+      "piste": "1ers Virages 1800",
+      "at": [
+        6524,
+        5812
+      ],
+      "lift": "arc-1800/fil-virages",
+      "type": "rope_tow"
+    },
+    {
+      "id": "aiguille-rouge",
+      "name": "Aiguille Rouge",
+      "resort": "Arc 2000",
+      "altitude": 3213,
+      "departure": "arc-2000/aiguille-rouge-63e1c7-0",
+      "piste": "Aiguille Rouge",
+      "at": [
+        3613,
+        983
+      ],
+      "lift": "arc-2000/tp-aiguille-rouge",
+      "type": "cable_car"
+    },
+    {
+      "id": "varet",
+      "name": "Varet",
+      "resort": "Arc 2000",
+      "altitude": 2679,
+      "departure": "arc-2000/link-690739-0",
+      "piste": "Aiguille Rouge",
+      "at": [
+        4243,
+        2137
+      ],
+      "lift": "arc-2000/tc-varet",
+      "type": "gondola"
+    },
+    {
+      "id": "arcabulle",
+      "name": "Arcabulle",
+      "resort": "Arc 2000",
+      "altitude": 2542,
+      "departure": "arc-2000/col-de-la-chal-ebd2ba-0",
+      "piste": "Col de la Chal",
+      "at": [
+        6289,
+        2870
+      ],
+      "lift": "arc-2000/ts-arcabulle",
+      "type": "chair_lift"
+    },
+    {
+      "id": "pre-st-esprit",
+      "name": "Pré St Esprit",
+      "resort": "Arc 2000",
+      "altitude": 2301,
+      "departure": "arc-2000/vallee-de-l-arc-2-0e49e9-1",
+      "piste": "Vallée de l’Arc 2",
+      "at": [
+        5008,
+        3190
+      ],
+      "lift": "arc-2000/ts-pre-st-esprit",
+      "type": "chair_lift"
+    },
+    {
+      "id": "bois-de-l-ours",
+      "name": "Bois de l’Ours",
+      "resort": "Arc 2000",
+      "altitude": 2413,
+      "departure": "arc-1800/arpette-ridge",
+      "piste": "Arpette 3",
+      "at": [
+        4739,
+        4473
+      ],
+      "lift": "arc-2000/ts-bois-de-l-ours",
+      "type": "chair_lift"
+    },
+    {
+      "id": "comborciere",
+      "name": "Comborcière",
+      "resort": "Arc 2000",
+      "altitude": 2313,
+      "departure": "arc-1600/belvedere-4-a1f373-0",
+      "piste": "Belvédère 4",
+      "at": [
+        3613,
+        5525
+      ],
+      "lift": "arc-2000/ts-comborciere",
+      "type": "chair_lift"
+    },
+    {
+      "id": "marmottes",
+      "name": "Marmottes",
+      "resort": "Arc 2000",
+      "altitude": 2205,
+      "departure": "arc-2000/link-fb6e8c-1",
+      "piste": "Chalets",
+      "at": [
+        4136,
+        3640
+      ],
+      "lift": "arc-2000/ts-marmottes",
+      "type": "chair_lift"
+    },
+    {
+      "id": "plagnettes",
+      "name": "Plagnettes",
+      "resort": "Arc 2000",
+      "altitude": 2542,
+      "departure": "arc-2000/tuffes-32199f-0",
+      "piste": "Tuffes",
+      "at": [
+        6289,
+        2870
+      ],
+      "lift": "arc-2000/ts-plagnettes",
+      "type": "chair_lift"
+    },
+    {
+      "id": "grand-col",
+      "name": "Grand Col",
+      "resort": "Arc 2000",
+      "altitude": 2831,
+      "departure": "arc-2000/grand-col-7f1bcb-0",
+      "piste": "Grand Col",
+      "at": [
+        4653,
+        961
+      ],
+      "lift": "arc-2000/ts-grand-col",
+      "type": "chair_lift"
+    },
+    {
+      "id": "lanchettes",
+      "name": "Lanchettes",
+      "resort": "Arc 2000",
+      "altitude": 2492,
+      "departure": "villaroger/aiguille-rouge-f14359-1",
+      "piste": "Aiguille Rouge",
+      "at": [
+        2697,
+        3151
+      ],
+      "lift": "arc-2000/ts-lanchettes",
+      "type": "chair_lift"
+    },
+    {
+      "id": "st-jacques",
+      "name": "St Jacques",
+      "resort": "Arc 2000",
+      "altitude": 2237,
+      "departure": "arc-2000/st-jacques-fbd408-0",
+      "piste": "St Jacques",
+      "at": [
+        3947,
+        3340
+      ],
+      "lift": "arc-2000/ts-st-jacques",
+      "type": "chair_lift"
+    },
+    {
+      "id": "lac-des-combes",
+      "name": "Lac des Combes",
+      "resort": "Arc 2000",
+      "altitude": 2157,
+      "departure": "arc-2000/link-f80fcf-0",
+      "piste": "Lac des Combes",
+      "at": [
+        3401,
+        3819
+      ],
+      "lift": "arc-2000/tk-lac-des-combes",
+      "type": "platter"
+    },
+    {
+      "id": "rhodos",
+      "name": "Rhodos",
+      "resort": "Arc 2000",
+      "altitude": 2136,
+      "departure": "arc-2000/link-f8105d-0",
+      "piste": "Arc 2000",
+      "at": [
+        3487,
+        3965
+      ],
+      "lift": "arc-2000/tk-rhodos",
+      "type": "drag_lift"
+    },
+    {
+      "id": "tapis-eldorador",
+      "name": "Eldorador",
+      "resort": "Arc 2000",
+      "altitude": 2148,
+      "departure": "arc-2000/glisse-2000-446c9b-0",
+      "piste": "1ère Glisse 2000",
+      "at": [
+        3383,
+        3979
+      ],
+      "lift": "arc-2000/tapis-eldorador",
+      "type": "magic_carpet"
+    },
+    {
+      "id": "tapis-eterlou",
+      "name": "Éterlou",
+      "resort": "Arc 2000",
+      "altitude": 2185,
+      "departure": "arc-2000/chalets-47dae9-0",
+      "piste": "Chalets",
+      "at": [
+        4059,
+        3728
+      ],
+      "lift": "arc-2000/tapis-eterlou",
+      "type": "magic_carpet"
+    },
+    {
+      "id": "tapis-flamme-olympique",
+      "name": "Flamme Olympique",
+      "resort": "Arc 2000",
+      "altitude": 2159,
+      "departure": "arc-2000/bosse-de-la-flamme-b8d96d-0",
+      "piste": "Bosse de la Flamme",
+      "at": [
+        3426,
+        3825
+      ],
+      "lift": "arc-2000/tapis-flamme-olympique",
+      "type": "magic_carpet"
+    },
+    {
+      "id": "fil-plan-vert",
+      "name": "Plan Vert",
+      "resort": "Arc 2000",
+      "altitude": 2298,
+      "departure": "arc-2000/link-cd33d0-0",
+      "piste": "Edelweiss",
+      "at": [
+        5253,
+        4041
+      ],
+      "lift": "arc-2000/fil-plan-vert",
+      "type": "rope_tow"
+    },
+    {
+      "id": "cabriolet",
+      "name": "Cabriolet",
+      "resort": "Arc 2000",
+      "altitude": 2133,
+      "departure": "arc-2000/link-access-cabriolet-high-0",
+      "piste": "Arc 2000",
+      "at": [
+        3508,
+        3969
+      ],
+      "lift": "arc-2000/tc-cabriolet",
+      "type": "cable_car"
+    },
+    {
+      "id": "villaroger",
+      "name": "Villaroger",
+      "resort": "Villaroger",
+      "altitude": 2117,
+      "departure": "villaroger/link-access-droset-0",
+      "piste": "Les Lys",
+      "at": [
+        2006,
+        4513
+      ],
+      "lift": "villaroger/tc-villaroger",
+      "type": "gondola"
+    },
+    {
+      "id": "droset",
+      "name": "Droset",
+      "resort": "Villaroger",
+      "altitude": 2337,
+      "departure": "arc-2000/reservoir-312d67-6",
+      "piste": "Réservoir",
+      "at": [
+        2552,
+        3700
+      ],
+      "lift": "villaroger/ts-droset",
+      "type": "chair_lift"
+    },
+    {
+      "id": "rhonaz",
+      "name": "Rhonaz",
+      "resort": "Villaroger",
+      "altitude": 1838,
+      "departure": "villaroger/villaroger-33e8d6-11",
+      "piste": "Villaroger",
+      "at": [
+        2173,
+        5374
+      ],
+      "lift": "villaroger/tk-rhonaz",
+      "type": "platter"
+    },
+    {
+      "id": "fil-azure",
+      "name": "Azuré",
+      "resort": "Villaroger",
+      "altitude": 2130,
+      "departure": "villaroger/glisse-villaroger-azure-snow-0",
+      "piste": "1ère Glisse Villaroger",
+      "at": [
+        2048,
+        4461
+      ],
+      "lift": "villaroger/fil-azure",
+      "type": "rope_tow"
+    },
+    {
+      "id": "televillage",
+      "name": "Télévillage",
+      "resort": "Peisey-Vallandry",
+      "altitude": 1602,
+      "departure": "peisey-vallandry/link-access-plan-peisey-1",
+      "piste": "Plan Peisey",
+      "at": [
+        8872,
+        5455
+      ],
+      "lift": "peisey-vallandry/tc-televillage",
+      "type": "gondola"
+    },
+    {
+      "id": "vallandry",
+      "name": "Vallandry",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2141,
+      "departure": "peisey-vallandry/premiere-glisse-3c3fda-0",
+      "piste": "1ère Glisse Vallandry",
+      "at": [
+        7705,
+        4065
+      ],
+      "lift": "peisey-vallandry/tc-vallandry",
+      "type": "gondola"
+    },
+    {
+      "id": "derby",
+      "name": "Derby",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2328,
+      "departure": "peisey-vallandry/renard-3a9172-1",
+      "piste": "Renard",
+      "at": [
+        6744,
+        3893
+      ],
+      "lift": "peisey-vallandry/ts-derby",
+      "type": "chair_lift"
+    },
+    {
+      "id": "grizzly",
+      "name": "Grizzly",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2281,
+      "departure": "peisey-vallandry/foret-2-608c29-0",
+      "piste": "Forêt 2",
+      "at": [
+        7586,
+        3555
+      ],
+      "lift": "peisey-vallandry/ts-grizzly",
+      "type": "chair_lift"
+    },
+    {
+      "id": "peisey",
+      "name": "Peisey",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2084,
+      "departure": "peisey-vallandry/link-3a4023-1",
+      "piste": "Cabri",
+      "at": [
+        8090,
+        4036
+      ],
+      "lift": "peisey-vallandry/ts-peisey",
+      "type": "chair_lift"
+    },
+    {
+      "id": "2300",
+      "name": "2300",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2193,
+      "departure": "peisey-vallandry/grive-407cea-0",
+      "piste": "Grive",
+      "at": [
+        7764,
+        3778
+      ],
+      "lift": "peisey-vallandry/ts-2300",
+      "type": "chair_lift"
+    },
+    {
+      "id": "parchey",
+      "name": "Parchey",
+      "resort": "Peisey-Vallandry",
+      "altitude": 1763,
+      "departure": "peisey-vallandry/parchey-962d92-0",
+      "piste": "Parchey",
+      "at": [
+        8684,
+        4846
+      ],
+      "lift": "peisey-vallandry/ts-parchey",
+      "type": "chair_lift"
+    },
+    {
+      "id": "premiers-virages",
+      "name": "Premiers Virages",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2149,
+      "departure": "peisey-vallandry/premiers-virages-68576e-0",
+      "piste": "1ers Virages Vallandry",
+      "at": [
+        7632,
+        4031
+      ],
+      "lift": "peisey-vallandry/tk-premiers-virages",
+      "type": "platter"
+    },
+    {
+      "id": "cabri",
+      "name": "Cabri",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2077,
+      "departure": "peisey-vallandry/cabri-2836e5-0",
+      "piste": "Cabri",
+      "at": [
+        8098,
+        4096
+      ],
+      "lift": "peisey-vallandry/tk-cabri",
+      "type": "platter"
+    },
+    {
+      "id": "tapis-premiere-glisse",
+      "name": "1ère Glisse",
+      "resort": "Peisey-Vallandry",
+      "altitude": 2137,
+      "departure": "peisey-vallandry/premiere-glisse-d00dd0-1",
+      "piste": "1ère Glisse Vallandry",
+      "at": [
+        7686,
+        4089
+      ],
+      "lift": "peisey-vallandry/tapis-premiere-glisse",
+      "type": "magic_carpet"
+    }
+  ],
+  "installations": {
+    "fixed": {
+      "2300": 4,
+      "Clocheret": 4,
+      "Combettes": 3,
+      "Charmettoger": 4,
+      "Jardin Alpin": 4,
+      "Grand Col": 4,
+      "Lanchettes": 4,
+      "St Jacques": 3,
+      "Droset": 4,
+      "Parchey": 4
+    },
+    "detachable": {
+      "Arpette": 6,
+      "Cachette": 4,
+      "Mont-Blanc": 6,
+      "Carreley": 6,
+      "Vagère": 6,
+      "Arcabulle": 6,
+      "Pré St Esprit": 6,
+      "Bois de l’Ours": 6,
+      "Comborcière": 4,
+      "Marmottes": 6,
+      "Plagnettes": 4,
+      "Derby": 6,
+      "Grizzly": 6,
+      "Peisey": 6
+    },
+    "custom": [
+      "arc-1600/funiculaire"
+    ],
+    "cabins": {
+      "Transarc 1": "graphite",
+      "Transarc 2": "graphite",
+      "Villaroger": "graphite",
+      "Vallandry": "graphite",
+      "Villards": "white",
+      "Varet": "red",
+      "Aiguille Rouge": "red",
+      "Cabriolet": "white"
+    }
+  },
+  "hints": {
+    "arc-1600/belvedere": [
+      "Belvédère 3",
+      2159
+    ],
+    "arc-1600/arpette-forest": [
+      "Arpette 1",
+      2057
+    ],
+    "arc-1600/mont-blanc-high": [
+      "Mont Blanc",
+      2159
+    ],
+    "arc-1600/front": [
+      "Mont Blanc",
+      1679
+    ],
+    "arc-1600/cachette-high": [
+      "Cachette",
+      2090
+    ],
+    "arc-1600/granges-bde9b2-0": [
+      "Granges",
+      1382
+    ],
+    "arc-1600/spark": [
+      "SPARK",
+      2178
+    ],
+    "arc-1600/traversee-1-8aa239-34": [
+      "Traversée 1",
+      1841
+    ],
+    "arc-1600/clair-blanc": [
+      "Clair Blanc",
+      2279
+    ],
+    "arc-1600/arolles-655b2e-13": [
+      "Arolles",
+      1980
+    ],
+    "arc-1600/bois-de-saule-c83d89-0": [
+      "Bois de Saule",
+      1323
+    ],
+    "arc-1600/clapet-11eba9-5": [
+      "Clapet",
+      2286
+    ],
+    "arc-1600/malgovert-23e7c2-0": [
+      "Malgovert",
+      2288
+    ],
+    "arc-1600/animaux-983c0e-0": [
+      "Piste des Animaux",
+      1713
+    ],
+    "arc-1600/rouelles-eea69f-9": [
+      "Rouelles",
+      1814
+    ],
+    "arc-1600/clocheret-3e4288-0": [
+      "Clocheret",
+      2165
+    ],
+    "arc-1600/lutins-f1a81e-3": [
+      "Lutins",
+      2096
+    ],
+    "arc-1600/jardin-millerette-e80543-0": [
+      "Jardin Millerette",
+      1247
+    ],
+    "arc-1600/belvedere-4-a1f373-1": [
+      "Belvédère 4",
+      2296
+    ],
+    "arc-1600/fond-blanc-1b5fe3-0": [
+      "Fond Blanc",
+      2303
+    ],
+    "arc-1600/vezaille-720f65-0": [
+      "Vezaille",
+      1792
+    ],
+    "arc-1600/combettes-1c6d76-5": [
+      "Combettes",
+      1666
+    ],
+    "arc-1600/mont-blanc-7a2c1f-26": [
+      "Mont Blanc",
+      1937
+    ],
+    "arc-1600/gollet-9e8599-0": [
+      "Gollet",
+      1866
+    ],
+    "arc-1600/arpette-1-47503c-105": [
+      "Arpette 1",
+      1827
+    ],
+    "arc-1800/belvedere": [
+      "Belvédère 2",
+      2064
+    ],
+    "arc-1800/chantel": [
+      "Chantel",
+      1827
+    ],
+    "arc-1800/arpette-south": [
+      "Arpette 3",
+      2332
+    ],
+    "arc-1800/frettes-high": [
+      "Col des Frettes",
+      2302
+    ],
+    "arc-1800/arpette-north": [
+      "Arpette 2",
+      2089
+    ],
+    "arc-1800/grand-renard-1e928b-1": [
+      "Grand Renard",
+      2476
+    ],
+    "arc-1800/golf-79e136-0": [
+      "Golf",
+      2116
+    ],
+    "arc-1800/petit-renard-2d60ed-0": [
+      "Petit Renard",
+      2208
+    ],
+    "arc-1800/reches-1-f411f8-16": [
+      "Rêches 1",
+      1929
+    ],
+    "arc-1800/grands-melezes-84122e-29": [
+      "Grands Mélèzes",
+      1809
+    ],
+    "arc-1800/carreley": [
+      "Carreley",
+      2105
+    ],
+    "arc-1800/charmettoger-0906b6-1": [
+      "Charmettoger",
+      2193
+    ],
+    "arc-1800/vagere-d4bc0a-0": [
+      "Vagère",
+      2220
+    ],
+    "arc-1800/minis-5828eb-1": [
+      "Piste des Minis",
+      1780
+    ],
+    "arc-1800/reches-2-1e76a3-0": [
+      "Rêches 2",
+      2334
+    ],
+    "arc-1800/maitaz-659ba9-2": [
+      "Maïtaz",
+      1823
+    ],
+    "arc-1800/traversee-2-7b26f9-0": [
+      "Traversée 2",
+      2100
+    ],
+    "arc-1800/coqs-coqs-haut-0": [
+      "Les Coqs",
+      2123
+    ],
+    "arc-1800/fontaine-low": [
+      "Froide Fontaine",
+      2116
+    ],
+    "arc-1800/alpage-88d157-2": [
+      "L’Alpage",
+      1809
+    ],
+    "arc-1800/arpette-middle": [
+      "Arpette 2",
+      2165
+    ],
+    "arc-1800/golf-79e136-21": [
+      "Golf",
+      1918
+    ],
+    "arc-1800/reches-2-798bec-6": [
+      "Rêches 2",
+      2212
+    ],
+    "arc-1800/belvedere-low": [
+      "Belvédère 2",
+      2001
+    ],
+    "arc-1800/grand-renard-c5850b-0": [
+      "Grand Renard",
+      2248
+    ],
+    "arc-2000/aiguille-rouge-89cda7-21": [
+      "Aiguille Rouge",
+      2582
+    ],
+    "arc-2000/vallee-de-l-arc-1-343e54-0": [
+      "Vallée de l’Arc 1",
+      1925
+    ],
+    "arc-2000/grand-col-c50b17-3": [
+      "Grand Col",
+      2698
+    ],
+    "arc-2000/secret-3aef07-9": [
+      "Secret",
+      2053
+    ],
+    "arc-2000/arandelieres-2-76fba7-30": [
+      "Arandelières 2",
+      2712
+    ],
+    "arc-2000/robert-blanc-445be1-0": [
+      "Robert Blanc",
+      2334
+    ],
+    "arc-2000/cretes-f9730f-0": [
+      "Crêtes",
+      2389
+    ],
+    "arc-2000/plan-0bbb92-0": [
+      "Plan",
+      2229
+    ],
+    "arc-2000/tuffes-32199f-0": [
+      "Tuffes",
+      2391
+    ],
+    "arc-2000/bois-de-l-ours-fbc3e1-0": [
+      "Bois de l’Ours",
+      2205
+    ],
+    "arc-2000/marais-ee3aef-2": [
+      "Marais",
+      2168
+    ],
+    "arc-2000/vallee-de-l-arc-3-784545-0": [
+      "Vallée de l’Arc 3",
+      2370
+    ],
+    "arc-2000/boarder-bleu": [
+      "Boarder 2000 Bleu",
+      2451
+    ],
+    "arc-2000/reservoir-94ba5b-0": [
+      "Réservoir",
+      2292
+    ],
+    "arc-2000/genepi-846cfd-0": [
+      "Génépi",
+      2255
+    ],
+    "arc-2000/boarder-rouge": [
+      "Boarder 2000 Rouge",
+      2412
+    ],
+    "arc-2000/vallee-de-l-arc-4-bfaaa5-9": [
+      "Vallée de l’Arc 4",
+      2519
+    ],
+    "arc-2000/lac-982ff0-18": [
+      "Lac",
+      2219
+    ],
+    "arc-2000/teppes-dcefea-0": [
+      "Teppes",
+      2400
+    ],
+    "arc-2000/droset-647b44-0": [
+      "Droset",
+      1994
+    ],
+    "arc-2000/lanches-203705-3": [
+      "Lanches",
+      2580
+    ],
+    "arc-2000/col-de-la-chal-ebd2ba-1": [
+      "Col de la Chal",
+      2504
+    ],
+    "arc-2000/arandelieres-1-3a25bc-0": [
+      "Arandelières 1",
+      2489
+    ],
+    "arc-2000/lac-des-combes-5f9a43-0": [
+      "Lac des Combes",
+      2132
+    ],
+    "arc-2000/combes-dc6aaf-0": [
+      "Combes",
+      2352
+    ],
+    "villaroger/villaroger-33e8d6-11": [
+      "Villaroger",
+      1784
+    ],
+    "villaroger/les-lys-fdd182-3": [
+      "Les Lys",
+      1549
+    ],
+    "villaroger/aiguille-rouge-f820a9-12": [
+      "Aiguille Rouge",
+      2221
+    ],
+    "villaroger/sollieres-33fbab-0": [
+      "Sollières",
+      1370
+    ],
+    "villaroger/solliet-19aa90-0": [
+      "Solliet",
+      1622
+    ],
+    "villaroger/rhonaz-865223-0": [
+      "Rhonaz",
+      1865
+    ],
+    "villaroger/les-lys-887701-10": [
+      "Les Lys",
+      1386
+    ],
+    "villaroger/les-lys-37dfd6-0": [
+      "Les Lys",
+      2020
+    ],
+    "villaroger/rhonaz-865223-83": [
+      "Rhonaz",
+      1830
+    ],
+    "villaroger/aiguille-rouge-3683b0-0": [
+      "Aiguille Rouge",
+      1808
+    ],
+    "villaroger/les-lys-fdd182-94": [
+      "Les Lys",
+      1443
+    ],
+    "villaroger/aiguille-rouge-f820a9-0": [
+      "Aiguille Rouge",
+      2417
+    ],
+    "villaroger/les-lys-887701-42": [
+      "Les Lys",
+      1270
+    ],
+    "villaroger/les-lys-887701-33": [
+      "Les Lys",
+      1339
+    ],
+    "villaroger/aiguille-rouge-b75235-0": [
+      "Aiguille Rouge",
+      1620
+    ],
+    "villaroger/les-lys-163ade-0": [
+      "Les Lys",
+      1872
+    ],
+    "villaroger/solliet-19aa90-19": [
+      "Solliet",
+      1474
+    ],
+    "villaroger/villaroger-33e8d6-0": [
+      "Villaroger",
+      1838
+    ],
+    "villaroger/les-lys-e85954-0": [
+      "Les Lys",
+      2105
+    ],
+    "villaroger/aiguille-rouge-9a40b3-8": [
+      "Aiguille Rouge",
+      1983
+    ],
+    "villaroger/les-lys-887701-83": [
+      "Les Lys",
+      1206
+    ],
+    "villaroger/aiguille-rouge-b75235-18": [
+      "Aiguille Rouge",
+      1485
+    ],
+    "villaroger/villaroger-fa8e47-2": [
+      "Villaroger",
+      1803
+    ],
+    "villaroger/aiguille-rouge-65af85-0": [
+      "Aiguille Rouge",
+      1370
+    ],
+    "villaroger/les-lys-5c0efb-0": [
+      "Les Lys",
+      1381
+    ],
+    "peisey-vallandry/ours-85b06e-3": [
+      "Ours",
+      1917
+    ],
+    "peisey-vallandry/renard-90fc3a-11": [
+      "Renard",
+      2131
+    ],
+    "peisey-vallandry/combe-cbcdf3-0": [
+      "Combe",
+      1883
+    ],
+    "peisey-vallandry/myrtilles-bda051-0": [
+      "Myrtilles",
+      1861
+    ],
+    "peisey-vallandry/poney-164409-0": [
+      "Poney",
+      1635
+    ],
+    "peisey-vallandry/foret-1-fccfa7-0": [
+      "Forêt 1",
+      1703
+    ],
+    "peisey-vallandry/ecureuils-440941-23": [
+      "Écureuils",
+      1689
+    ],
+    "peisey-vallandry/rhodos-6cbc02-0": [
+      "Rhodos",
+      2021
+    ],
+    "peisey-vallandry/perdrix-pv-perdrix-0": [
+      "Perdrix",
+      2103
+    ],
+    "peisey-vallandry/morey-5923cb-14": [
+      "Morey",
+      1740
+    ],
+    "peisey-vallandry/foret-2-62e696-46": [
+      "Forêt 2",
+      1961
+    ],
+    "peisey-vallandry/maitaz-c57449-0": [
+      "Maïtaz",
+      1886
+    ],
+    "peisey-vallandry/bosses-da8160-0": [
+      "Bosses",
+      2245
+    ],
+    "peisey-vallandry/ourson-d884be-0": [
+      "Ourson",
+      1773
+    ],
+    "peisey-vallandry/barmont-b802c9-9": [
+      "Barmont",
+      2036
+    ],
+    "peisey-vallandry/belette-f2ec80-0": [
+      "Belette",
+      2138
+    ],
+    "peisey-vallandry/traversee-3-39f1cc-7": [
+      "Traversée 3",
+      2146
+    ],
+    "peisey-vallandry/aigle-35ac6c-19": [
+      "Aigle",
+      1927
+    ],
+    "peisey-vallandry/plan-bois-22fa3e-15": [
+      "Plan Bois",
+      1958
+    ],
+    "peisey-vallandry/belvedere-1-7e4ac7-39": [
+      "Belvédère 1",
+      1754
+    ],
+    "peisey-vallandry/cabri-bcd386-2": [
+      "Cabri",
+      2057
+    ],
+    "peisey-vallandry/grive-407cea-0": [
+      "Grive",
+      2177
+    ],
+    "peisey-vallandry/parchey-ea9a3a-0": [
+      "Parchey",
+      1726
+    ],
+    "peisey-vallandry/premiere-glisse-3c3fda-4": [
+      "1ère Glisse Vallandry",
+      2127
+    ],
+    "peisey-vallandry/ecureuils-440941-3": [
+      "Écureuils",
+      1979
+    ],
+    "arc-1600": [
+      "Arpette 1",
+      1930
+    ],
+    "arc-1800": [
+      "Chantel",
+      1852
+    ],
+    "arc-2000": [
+      "Col de la Chal",
+      2467
+    ],
+    "villaroger": [
+      "Les Lys",
+      1281
+    ],
+    "peisey-vallandry": [
+      "Forêt 1",
+      1605
+    ]
+  }
+}

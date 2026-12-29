@@ -1,28 +1,34 @@
-# Les Arcs
+# 3D Les Arcs
 
-Ski or snowboard between Arc 1600 and Arc 1800 on one continuous mountain. Choose from four lift exits and explore sections of 13 named pistes. The [map credits](public/les-arcs/credits.html) identify the sources. Use the operator’s maps and signs for real-world skiing.
+[Play locally](http://127.0.0.1:4196/) on skis or snowboard. **Explore** connects Arc 1600, Arc 1800, Arc 1950 and Arc 2000, Villaroger and Peisey-Vallandry. Pick any of 52 lift tops and ski the 115 downhill pistes and the Tétras stadium on one continuous mountain.
 
-## Ride the loop
+## Choose a descent
 
-Open the [local preview](http://127.0.0.1:4196/), choose **Cachette** on the map, pick a ride and press **Drop in**. The orange marker is your start. The guide at top left points to the next lift.
+- **Easy start** · [Villards](http://127.0.0.1:4196/?start=villards) puts you on the green Piste des Minis. Look for the giant magnifying glass and wooden ant.
+- **Two villages** · [Cachette](http://127.0.0.1:4196/?start=cachette) opens on Belvédère 3. Follow Belvédère 2 and Chantel to Carreley. Ride the chair, then stay on Arpette 3, 2 and 1 and Mont Blanc for an all-blue return.
+- **Big descent** · [Aiguille Rouge](http://127.0.0.1:4196/?start=aiguille-rouge) to Villaroger covers about 7.6 km and drops just over 2,000 m. The black summit piste becomes red above the village. Press **E** at the top for the summit walk.
+- **Grand tour** · Start at [Cachette](http://127.0.0.1:4196/?start=cachette). Press **L** and choose **Grizzly** under **Lifts**. Follow the guide and board at each prompt to [cross all five sectors](docs/routes.md#grand-tour) in 23.25 km with nine lift rides. Collect a photo in each sector along the way.
+- **Parks** · Take the [Snowpark tow](http://127.0.0.1:4196/?start=snowpark) for a lap through SPARK. At [Transarc 2](http://127.0.0.1:4196/?start=transarc-2), press **L** and pick either Boarder 2000 course under **Pistes**.
+- **Slalom** · Start at [Charmettoger](http://127.0.0.1:4196/?start=charmettoger) and choose **Stade de slalom Tétras** under **Pistes**. Pass through 14 alternating gates and the finish, then follow Belvédère 1 back to the chair.
+- **Against the clock** · Choose [Race, Freeride or Freestyle](docs/competition.md) on La Cachette for 29 gates, an open descent or seven jumps.
 
-1. **Arc 1600 → Arc 1800, about 2.6 km.** Follow blue Belvédère 3. At 2,070 m take the left branch straight onto Belvédère 2. Bear right past the Arpette chair, brake for the hairpin and follow Chantel towards the buildings. When **Take Carreley** appears, press **E** or tap the prompt. You land on Arpette 3 at 2,383 m.
-2. **Arc 1800 → Arc 1600, about 3.8 km.** Brake for the sharp right onto red Col des Frettes. Stay on that red through the next crossing. Take the right arms for Arpette 2 and Arpette 1. Turn left onto red Cachette at about 1,895 m. Blue Mont Blanc carries you into the snow front. Pick the left queue and press **E** at **Take Cachette**. You’re back on Belvédère 3 at 2,171 m.
+## On the snow
 
-**All-blue return, about 5.5 km.** From [Carreley](http://127.0.0.1:4196/?start=carreley), keep left on Arpette 3 at the Col des Frettes turn. Take the right hairpin at 2,300 m, then keep right through the crossings for Arpette 2 and 1. Pass the red Cachette turn on your left, carry on to Mont Blanc and choose the left queue. Follow step 1 to return to Carreley.
+Carve with **← →**, brake with **↓**, tap **Space** to jump or hold to tuck. On touchscreens, drag to steer, pull down to brake and use **Jump**. Press **E** or tap the prompt to board. A lift takes you straight to the exit.
 
-**Ridge loop.** Start at [Mont-Blanc](http://127.0.0.1:4196/?start=mont-blanc). Pin Arpette on the lift map with **L**. Follow the Belvédère blues, then keep left at the Arpette queue. After boarding, pin Mont-Blanc. Bear right twice to take red Clair Blanc. Follow Arpette 2 and 1, stay blue and take the right queue at the snow front.
+Press **L** or tap the guide to open the map. **Route** draws a line to the next boarding point, a piste or lunch. **Teleport** goes straight to the selected spot. **Unvisited** filters the list for your current outing. **C** changes camera and **V** identifies visible summits in clear weather. To walk to the viewpoint, press **E** at Aiguille Rouge. For lunch, take the green run from [Vallandry](http://127.0.0.1:4196/?start=vallandry) to Aux Enfants Terribles.
 
-## Controls and Passport
+Look for the ski lessons on Tommelet and at Lac des Combes. Each sector has a surprise skier. Watch the right side of Tuffes for a pair of runaway skis. To ski with a friend, choose **Multiplayer**, create a room and enter its six-character code in the other tab.
 
-- Carve with **← →**, brake with **↓**, tap **Space** to jump or hold to tuck. On touchscreens, drag to steer, pull down to brake and use **Jump**.
-- **L** opens the live map. Pin a lift or piste for directions. **E** boards only when a lift prompt appears. **V** opens the mountain panorama and **C** changes camera.
-- For **Deux Arcs**, board Cachette and Carreley and take one photo in each sector. Try **F** at each exit, **X** to flip, **Space** for the shutter and **F** to resume. **B** opens the Passport and its missing-place lists.
-- Find ten stars and two secret places. For **Double threat**, ride at least 5 km on skis and 5 km on a snowboard. Progress and photos stay in this browser. [Export or restore a backup](http://127.0.0.1:4196/passport/).
+Open the Passport with **B** for checklists and clues to 125 stars, 20 side hits and a hidden place in each sector. Ride through gold stars and jump through blue ones. For a side hit, follow the tracks beyond the piste markers and carry enough speed over the bump to land back on the run. For **Double threat**, cover 5 km each on skis and snowboard.
+
+For a photo, press **F**, switch views with **X**, take the shot with **Space** and press **F** to return. Progress and photos stay in this browser. [Export or restore a backup](http://127.0.0.1:4196/passport/).
+
+[Route guide](docs/routes.md) · [Survey and sources](docs/survey.md) · [Artwork](docs/artwork.md) · [Map credits](public/les-arcs/credits.html)
 
 ## Run locally
 
-Use a current Node.js with npm and the local [Snow Sim package](../3d-snow-sim/docs/resort.md) alongside this checkout. `npm ci` packs its current files. Repeat it after shared simulator changes. Runtime imagery, fonts and mountain data are included.
+Use Node.js 22.12+ with the local [Snow Sim package](../3d-snow-sim/docs/resort.md) beside this checkout. Repeat the install after changing the simulator. The game includes its mountain data, artwork and fonts. Use a browser with WebGL 2. HDR uses WebGPU when available.
 
 ```sh
 npm ci --prefer-offline
@@ -31,8 +37,6 @@ npm run build
 npm run preview
 ```
 
-With the preview running on port 4196, run `npm run test:browser` in another terminal. Install the pinned Playwright browser with `npx playwright install chromium` if needed. Use `npm run dev` for [development](http://127.0.0.1:5196/). Add `?basic` for [Basic rendering](http://127.0.0.1:4196/?basic) or choose a start with `?start=arpette`.
+Open [the built game](http://127.0.0.1:4196/) or [Basic mode](http://127.0.0.1:4196/?basic). For development, use `npm run dev` on [port 5196](http://127.0.0.1:5196/).
 
-The browser check rides the three loops above using Chromium, keyboard events and an accelerated test clock. It exercises the map, lift prompts, signs, photos, backup, a Basic snowboard lap and a 390 × 844 touch layout. Analytics, scores, API calls and sockets are intercepted. Off-site requests fail the check. Reports and captures go to `.check/browser/`.
-
-See [Survey and connections](docs/survey.md) for geography, source access, checks and extension points. [Artwork](docs/artwork.md) lists the original illustrations, model sources and generation prompts.
+With the preview running, use `npm run test:browser` in another terminal. Install the pinned browser with `npx playwright install chromium` if needed. The [checks](docs/survey.md#checks) use local mocks for analytics, scores, API calls and sockets. Reports and captures stay under `.check/browser/`.

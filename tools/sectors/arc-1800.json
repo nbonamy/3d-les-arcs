@@ -1,0 +1,66 @@
+{
+  "pistes": [
+    { "id":"glisse", "name":"1ère Glisse 1800", "colour":"green", "paths":["villards-glisse"] },
+    { "id":"virages", "name":"1ers Virages 1800", "colour":"green", "paths":["villards-virages"] },
+    { "id":"minis", "name":"Piste des Minis", "colour":"green", "paths":["5828eb","a504e4"] },
+    { "id":"arpette-2", "name":"Arpette 2", "colour":"blue", "paths":[["47503c",35,63],"d88c7b","fb06a6"] },
+    { "id":"arpette-3", "name":"Arpette 3", "colour":"blue", "paths":["2dfc00","28bbfb","252b5b",["47503c",0,35],"de12c5"] },
+    { "id":"belvedere-2", "name":"Belvédère 2", "colour":"blue", "paths":[["a1f373",95,159],["7e4ac7",0,5]] },
+    { "id":"chantel", "name":"Chantel", "colour":"blue", "paths":["453530","35d036","1e907f"] },
+    { "id":"charmettoger", "name":"Charmettoger", "colour":"blue", "paths":["0906b6","c499c4","85738e"] },
+    { "id":"alpage", "name":"L’Alpage", "colour":"blue", "paths":["01119d",["88d157",2,8]] },
+    { "id":"maitaz", "name":"Maïtaz", "colour":"blue", "paths":["659ba9","58fb25","94d3d6"] },
+    { "id":"traversee-2", "name":"Traversée 2", "colour":"blue", "paths":["7b26f9","351b66","27aa85"] },
+    { "id":"carreley", "name":"Carreley", "colour":"red", "paths":["dbd16e"] },
+    { "id":"frettes", "name":"Col des Frettes", "colour":"red", "paths":["c6a826","695011"] },
+    { "id":"froide-fontaine", "name":"Froide Fontaine", "colour":"red", "paths":["d2341f"] },
+    { "id":"golf", "name":"Golf", "colour":"red", "paths":["79e136"] },
+    { "id":"grand-renard", "name":"Grand Renard", "colour":"red", "paths":["c42331","082e94","1e928b","c5850b","af6b5d","4947fa"] },
+    { "id":"grands-melezes", "name":"Grands Mélèzes", "colour":"red", "paths":["591909","84122e","15c4d5"] },
+    { "id":"coqs", "name":"Les Coqs", "colour":"red", "paths":["coqs-haut"] },
+    { "id":"petit-renard", "name":"Petit Renard", "colour":"red", "paths":["2d60ed","f1f80a"] },
+    { "id":"reches-1", "name":"Rêches 1", "colour":"red", "paths":["b40f27","f411f8"] },
+    { "id":"reches-2", "name":"Rêches 2", "colour":"red", "paths":["9f8a0e","1e76a3","798bec"] },
+    { "id":"vagere", "name":"Vagère", "colour":"red", "paths":["d4bc0a"] },
+    { "id":"tetras", "name":"Stade de slalom Tétras", "colour":"red", "paths":["tetras-bas"] }
+  ],
+  "lifts": [
+    { "id":"dahu", "name":"Dahu", "source":"93544a", "type":"cable_car", "seats":15 },
+    { "id":"tc-transarc-1", "name":"Transarc 1", "source":"7fbe30", "type":"gondola", "seats":10 },
+    { "id":"tc-transarc-2", "name":"Transarc 2", "source":"63ec29", "type":"gondola", "seats":10 },
+    { "id":"tc-villards", "name":"Villards", "source":"4960d8", "type":"gondola", "seats":8 },
+    { "id":"ts-carreley", "name":"Carreley", "source":"cdb296", "type":"chair_lift", "seats":6, "fixed":false },
+    { "id":"ts-vagere", "name":"Vagère", "source":"df2861", "type":"chair_lift", "seats":6, "fixed":false },
+    { "id":"ts-charmettoger", "name":"Charmettoger", "source":"89a7a3", "type":"chair_lift", "seats":4, "fixed":true },
+    { "id":"ts-jardin-alpin", "name":"Jardin Alpin", "source":"2c77d4", "type":"chair_lift", "seats":4, "fixed":true },
+    { "id":"tapis-glisse", "name":"1ère Glisse 1800", "source":"e9be14", "type":"magic_carpet" },
+    { "id":"fil-virages", "name":"1ers Virages 1800", "source":"292380", "type":"rope_tow" }
+  ],
+  "links": [
+    "a069c0","d70c6d","e2a2a4","d5e046","1e5d3b","91608f","b853b9","0c5c20","ebdd2c","8e0879",
+    "45fbba",["88d157",0,2],"ce2172","468ec8","0a4f5c","2943d4","bfb376",
+    "21383f","1944ca","1a2766","c81624","cd7c97","18b5bd","4f8193"
+  ],
+  "extra": {
+    "coqs-haut": {
+      "source":"Centre of the upper groomed corridor on OSM way 822086043, above Traversée 2 on the 2026–27 plan",
+      "osm":["way/822086043"],
+      "points":[[-808,-300.9],[-900,-333.1],[-925,-338.2],[-975,-367.7],[-1025,-393.6],[-1100,-429.6],[-1150,-452.1],[-1200,-465.8],[-1252.5,-480.5]]
+    },
+    "tetras-bas": {
+      "source":"Centre of OSM slalom area 822086043 below Traversée 2 to the Belvédère runout on the 2026–27 plan",
+      "osm":["way/822086043"],
+      "points":[[-1252.5,-480.5],[-1300,-491.3],[-1350,-504.9],[-1375,-512],[-1400,-508.9],[-1450,-490.7],[-1500,-475],[-1525,-461.4],[-1575,-412.2],[-1625,-369.3],[-1675,-318.9],[-1725,-265.9],[-1750,-227.9],[-1775,-190.7],[-1825,-137.9],[-1850,-112.2],[-1875,-93.7],[-1895.1,5.6]]
+    },
+    "villards-glisse": {
+      "source":"Beginner lane beside OSM way 931397061 at Villards on the Arc 1800 snow front",
+      "osm":["way/931397061"],
+      "points":[[-2379,228],[-2392,247]]
+    },
+    "villards-virages": {
+      "source":"Beginner lane beside OSM way 317191114 above Villards",
+      "osm":["way/317191114"],
+      "points":[[-1766.8,83],[-1814.5,91.7]]
+    }
+  }
+}

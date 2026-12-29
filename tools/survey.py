@@ -1,71 +1,119 @@
-"""Extract the selected OpenSkiMap centre lines without loading the global collection."""
-import gzip
+"""Prepare the official inventory and retain the original sources of each line."""
 import json
-from sources import CACHE, ORIGIN, TARGET, project
+from pathlib import Path
+from extract import AREA, DOMAIN, ORIGIN, TARGET, extract
 
-AREA = "dec537b602584db89d89ab114a619f1ae356398e"
-# Unique snapshot prefixes, local survey keys and expected vertex counts.
-# The complete IDs and contributing OSM ways are retained in the public extract.
-CHAIRS = {
-    "bc2764": ("cachette", 16), "732cf8": ("mont-blanc", 19),
-    "f52db4": ("arpette", 16), "cdb296": ("carreley", 19),
+SECTORS = {
+    "arc-1600": "Arc 1600", "arc-1800": "Arc 1800", "arc-2000": "Arc 2000",
+    "villaroger": "Villaroger", "peisey-vallandry": "Peisey-Vallandry",
 }
-PISTES = {
-    "a1f373": ("belvedere", 160), "7e4ac7": ("belvedere-bas", 49),
-    "7a2c1f": ("mont-blanc", 68), "740757": ("plan-devin", 28),
-    "d16e98": ("cachette", 18), "453530": ("chantel", 8),
-    "2dfc00": ("arpette-sortie", 4), "28bbfb": ("arpette-haut", 57),
-    "252b5b": ("arpette-lacet", 13), "47503c": ("arpette", 113),
-    "d88c7b": ("arpette-bretelle", 10), "fb06a6": ("arpette-bas", 10),
-    "227051": ("clair-blanc", 17), "03e232": ("fond-blanc-haut", 11),
-    "1b5fe3": ("fond-blanc", 10), "695e5d": ("fond-blanc-bas", 4),
-    "c6a826": ("frettes", 7), "695011": ("frettes-bas", 16),
-    "d2341f": ("froide-fontaine", 17), "dbd16e": ("carreley", 18),
-    "a069c0": ("arpette-file", 7), "d70c6d": ("carreley-file", 8),
-    "de12c5": ("carreley-sortie", 6),
-}
+TOOLS = Path(__file__).parent
 
 
-def extract(layer, selected):
-    lines, polygons, result = 0, 0, {}
-    needle = AREA.encode()
-    with gzip.open(CACHE / (layer + ".geojson.gz")) as source:
-        for record in source:
-            if needle not in record:
+def read(name):
+    return json.loads((TOOLS / name).read_text())
+
+
+def write(file, value, check=False):
+    """Keep one record per line so a reroute has a reviewable diff."""
+    def encode(row):
+        return json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+    def group(part):
+        if isinstance(part, dict) and part:
+            rows = [encode(k) + ": " + encode(v) for k, v in part.items()]
+            return "{\n    " + ",\n    ".join(rows) + "\n  }"
+        if isinstance(part, list) and part:
+            return "[\n    " + ",\n    ".join(map(encode, part)) + "\n  ]"
+        return encode(part)
+
+    text = "{\n  " + ",\n  ".join(encode(k) + ": " + group(v) for k, v in value.items()) + "\n}\n"
+    if check:
+        if not file.exists() or file.read_text() != text:
+            raise SystemExit(f"Out of date {file}. Rebuild with tools/network.py")
+    else:
+        file.parent.mkdir(exist_ok=True, parents=True)
+        file.write_text(text)
+
+
+def sectors():
+    return {key: read(f"sectors/{key}.json") for key in SECTORS}
+
+
+def source_key(ref):
+    return ref if isinstance(ref, str) else ref[0]
+
+
+def records(layer):
+    from sources import project
+
+    file = DOMAIN / (layer + ".jsonl")
+    if not file.exists():
+        DOMAIN.mkdir(parents=True, exist_ok=True)
+        extract(layer)
+    result = {}
+    with file.open() as stream:
+        for record in stream:
+            feature = json.loads(record)
+            p, shape = feature["properties"], feature["geometry"]
+            if shape["type"] != "LineString" or p["status"] != "operating":
                 continue
-            feature = json.loads(record.rstrip().rstrip(b","))
-            props, shape = feature["properties"], feature["geometry"]
-            if not any(item["properties"]["id"] == AREA for item in props["skiAreas"]):
+            if layer == "runs" and not set(p["uses"]) & {"downhill", "snow_park"}:
                 continue
-            if layer == "runs" and "downhill" not in props["uses"]:
-                continue
-            if shape["type"] != "LineString":
-                polygons += shape["type"] == "Polygon"
-                continue
-            lines += 1
-            key = props["id"][:6]
-            if key not in selected:
-                continue
-            name, size = selected[key]
+            key = p["id"][:6]
+            if key in result:
+                raise ValueError(f"Ambiguous source key {key}")
             coords = shape["coordinates"]
-            if name in result or len(coords) != size or props["status"] != "operating":
-                raise ValueError(f"Check survey and junction indices for {name}")
-            result[name] = dict(
-                id=props["id"], name=props["name"],
-                osm=[p["id"] for p in props["sources"] if p["type"] == "openstreetmap"],
-                points=[[round(v, 1) for v in project(x, y)] for x, y, _ in coords],
-                elevations=[z for _, _, z in coords],
-            )
+            row = dict(id=p["id"], name=p["name"],
+                       osm=[r["id"] for r in p["sources"] if r["type"] == "openstreetmap"],
+                       points=[[round(v, 1) for v in project(x, y)] for x, y, _ in coords],
+                       elevations=[z for _, _, z in coords])
             if layer == "lifts":
-                result[name].update(type=props["liftType"], seats=props["occupancy"])
+                row.update(type=p["liftType"], seats=p["occupancy"])
             else:
-                result[name].update(difficulty=props["difficulty"])
-    if len(result) != len(selected):
-        raise ValueError(f"Review changed {layer} records: {set(n for n, _ in selected.values()) - result.keys()}")
-    print(layer, lines, "lines,", polygons, "polygons,", len(result), "selected")
-    return dict(sorted(result.items()))
+                row.update(difficulty=p["difficulty"])
+            result[key] = row
+    return result
+
+
+def survey(packs, refresh=False):
+    if refresh:
+        lines, lifts = records("runs"), records("lifts")
+    else:
+        # The checked-in database suffices for routine work on junctions,
+        # exits and sector assignments, including a clean offline checkout.
+        data = json.loads((TARGET / "survey.json").read_text())
+        if data["area"] != AREA or data["origin"] != list(ORIGIN):
+            raise ValueError("Unexpected resort or survey projection")
+        lines, lifts = [
+            {key: row for key, row in data[group].items() if not row.get("approximate")}
+            for group in ("lines", "lifts")
+        ]
+    chair = {}
+    used = set()
+    for sector, pack in packs.items():
+        for key, row in pack["extra"].items():
+            if not row.get("source") or key in lines or key in lifts:
+                raise ValueError(f"Check custom geometry source {sector}/{key}")
+            lines[key] = dict(row, approximate=True)
+        for piste in [*pack["pistes"], *pack.get("mapPistes", [])]:
+            used.update(map(source_key, piste["paths"]))
+        used.update(map(source_key, pack["links"]))
+        for lift in pack["lifts"]:
+            key = lift["source"]
+            row = dict(lifts.get(key) or lines[key])
+            if row.get("type") and row["type"] != lift["type"]:
+                row["surveyType"] = row["type"]
+            row["type"] = lift["type"]
+            if "seats" in lift:
+                row["seats"] = lift["seats"]
+            if key in chair:
+                raise ValueError("Duplicated installation " + key)
+            chair[key] = row
+    return dict(area=AREA, origin=ORIGIN, lifts=chair, lines={i: lines[i] for i in sorted(used)})
 
 
 if __name__ == "__main__":
-    survey = dict(area=AREA, origin=ORIGIN, lifts=extract("lifts", CHAIRS), lines=extract("runs", PISTES))
-    (TARGET / "survey.json").write_text(json.dumps(survey, ensure_ascii=False, separators=(",", ":")) + "\n")
+    data = survey(sectors(), refresh=True)
+    write(TARGET / "survey.json", data)
+    print(len(data["lines"]), "lines,", len(data["lifts"]), "lifts")

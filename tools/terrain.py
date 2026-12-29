@@ -1,4 +1,4 @@
-"""One surveyed snow surface for both sectors, with a far Alpine horizon."""
+"""One surveyed snow surface from Peisey to Villaroger and Bourg to Grand Col."""
 import gzip
 import json
 from pathlib import Path
@@ -9,10 +9,11 @@ from scipy.ndimage import gaussian_filter
 from sources import ORIGIN, TARGET, horizon, ign
 
 TILE = 64
-NEAR = (-3072, -1024, 1024, 3840)
-COVER = (-3450, -1500, 1500, 4450)
-REGION = (-5800, -5500, 5300, 6000)
-MAP = [-900, 1350, 12288, 2880, 3510]
+NEAR = (-5120, -3840, 5632, 5632)
+COVER = (-5470, -4200, 5980, 5980)
+REGION = (-7100, -7250, 7350, 7500)
+MAP = [0, 800, 16384, 5200, 3232]
+RESOLUTION = 4096
 SUN = [-0.71, 0.44, 0.55]
 TREELINE = 2190
 
@@ -64,7 +65,7 @@ def pack(col, row, units, heights, cover):
 def bake():
     relief = Relief()
     meta = dict(id="les-arcs", origin=ORIGIN, tile=TILE, bounds=NEAR, levels=[], treeline=TREELINE,
-                sun=SUN, sight=30500, forest=1, map=MAP, resolution=3072)
+                sun=SUN, sight=33000, forest=1, map=MAP, resolution=RESOLUTION)
     peaks = json.loads(Path("src/peaks.json").read_text())
     payload = bytearray()
     for step, box, units in [(4, NEAR, 32), (32, (-16384,) * 2 + (16384,) * 2, 8),

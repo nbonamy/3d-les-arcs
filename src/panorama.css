@@ -1,0 +1,21 @@
+/* Leave Arc 1950 and Arc 2000 visible beside the Cachette callout on
+   the full mountain view. Keep the arrow over the station. */
+@media (max-width: 680px) {
+  #domain.overview .pin[data-slope="cachette"]:not(.left-edge,.right-edge) b {
+    translate: 28px 0;
+  }
+  #domain.overview .pin[data-slope="cachette"]:not(.left-edge,.right-edge) b::after {
+    translate: -28px 0;
+  }
+}
+
+/* The valley floor is level with the credits in landscape. The first
+   village is Bourg-Saint-Maurice, beside the funicular's lower station. */
+@media (orientation: landscape) and (max-width: 800px) {
+  #domain #villages span {
+    font-size: clamp(11px, min(3.3vh, 2vw), 15px);
+  }
+  #villages span:first-child {
+    translate: max(0px, 344px - 53vw);
+  }
+}

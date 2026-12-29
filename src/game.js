@@ -1,6 +1,9 @@
+import './panorama.css'
+import './sectors/peisey-vallandry/ardoise.css'
 import { startGame } from '@nbonamy/3d-snow-sim/game.js'
 import resort from './resort.js'
-import { draw as pierreBlanche } from './sectors/arc-1600/models.js'
-import { draw as chantel } from './sectors/arc-1800/models.js'
+import { decorations } from './sectors/models.js'
+import { encounters } from './sectors/visitors.js'
+import { tableView } from './sectors/peisey-vallandry/lunch.js'
 
-startGame({ ...resort, decorations: { 'arc-1600': pierreBlanche, 'arc-1800': chantel } })
+startGame({ ...resort, decorations, tableView, encounters })

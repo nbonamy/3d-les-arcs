@@ -2,7 +2,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import math
-from pathlib import Path
 import time
 
 import numpy as np
@@ -11,12 +10,11 @@ import rasterio
 import requests
 from scipy.ndimage import map_coordinates
 
-ORIGIN = (6.81, 45.57)
+from extract import CACHE, ORIGIN, TARGET
+
 LOCAL = f"+proj=aeqd +lon_0={ORIGIN[0]} +lat_0={ORIGIN[1]} +datum=WGS84 +units=m"
 project = Transformer.from_crs(4326, LOCAL, always_xy=True).transform
 world = Transformer.from_crs(LOCAL, 4326, always_xy=True).transform
-TARGET = Path("public/les-arcs")
-CACHE = Path(".check/tour")
 
 
 def download(name, url, **params):
@@ -28,7 +26,9 @@ def download(name, url, **params):
         try:
             response = requests.get(url, params=params, timeout=90)
             response.raise_for_status()
-            if response.content.startswith(b"<") or (path.suffix == ".bil" and len(response.content) != 256**2 * 4):
+            # BIL contains raw little-endian floats. A valid sample may
+            # start with the same byte as an XML service error.
+            if (len(response.content) != 256**2 * 4 if path.suffix == ".bil" else response.content.startswith(b"<")):
                 raise ValueError(f"{name} returned {response.content[:200]}")
             tmp = path.with_suffix(".part")
             tmp.write_bytes(response.content)

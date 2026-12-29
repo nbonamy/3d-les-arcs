@@ -1,0 +1,45 @@
+{
+  "pistes": [
+    { "id":"jardin-millerette", "name":"Jardin Millerette", "colour":"green", "paths":["e80543"] },
+    { "id":"animaux", "name":"Piste des Animaux", "colour":"green", "paths":["983c0e",["472ea0",13,0]] },
+    { "id":"vezaille", "name":"Vezaille", "colour":"green", "paths":["720f65"] },
+    { "id":"arpette-1", "name":"Arpette 1", "colour":"blue", "paths":[["47503c",63,112]] },
+    { "id":"belvedere-3", "name":"Belvédère 3", "colour":"blue", "paths":[["a1f373",19,95]] },
+    { "id":"belvedere-4", "name":"Belvédère 4", "colour":"blue", "paths":["6b512b",["a1f373",0,19]] },
+    { "id":"bois-de-saule", "name":"Bois de Saule", "colour":"blue", "paths":["e3cb55","0124c9","c83d89","24beb0"] },
+    { "id":"clapet", "name":"Clapet", "colour":"blue", "paths":["11eba9","23cfb6","42a681","f79650"] },
+    { "id":"combettes", "name":"Combettes", "colour":"blue", "paths":["1c6d76"] },
+    { "id":"gollet", "name":"Gollet", "colour":"blue", "paths":["645337","9e8599","d88d93","8d8b48","ae8276","264824"] },
+    { "id":"lutins", "name":"Lutins", "colour":"blue", "paths":["f1a81e"] },
+    { "id":"mont-blanc", "name":"Mont Blanc", "colour":"blue", "paths":["7a2c1f","740757","4ef042"] },
+    { "id":"traversee-1", "name":"Traversée 1", "colour":"blue", "paths":["8aa239","bb275c"] },
+    { "id":"arolles", "name":"Arolles", "colour":"red", "paths":["655b2e","9cdf67","945e11","f2f32d"] },
+    { "id":"cachette", "name":"Cachette", "colour":"red", "paths":["d16e98"] },
+    { "id":"clair-blanc", "name":"Clair Blanc", "colour":"red", "paths":["227051",["1e734e",1,4]] },
+    { "id":"clocheret", "name":"Clocheret", "colour":"red", "paths":["c69948","24ff3a","3e4288"] },
+    { "id":"granges", "name":"Granges", "colour":"red", "paths":["bde9b2"] },
+    { "id":"fond-blanc", "name":"Fond Blanc", "colour":"black", "paths":["03e232","1b5fe3","695e5d"] },
+    { "id":"malgovert", "name":"Malgovert", "colour":"black", "paths":["23e7c2","77ff26","d2570e","57b4fb","44ecd0"] },
+    { "id":"rouelles", "name":"Rouelles", "colour":"black", "paths":["eea69f"] }
+  ],
+  "mapPistes": [
+    { "id":"spark", "name":"SPARK", "colour":"red", "paths":["ac9a51","8a5c65","146083"] }
+  ],
+  "lifts": [
+    { "id":"funiculaire", "name":"Funiculaire", "source":"ddf6d4", "type":"funicular", "seats":250 },
+    { "id":"ts-arpette", "name":"Arpette", "source":"f52db4", "type":"chair_lift", "seats":6, "fixed":false },
+    { "id":"ts-cachette", "name":"Cachette", "source":"bc2764", "type":"chair_lift", "seats":4, "fixed":false },
+    { "id":"ts-mont-blanc", "name":"Mont-Blanc", "source":"732cf8", "type":"chair_lift", "seats":6, "fixed":false },
+    { "id":"ts-clocheret", "name":"Clocheret", "source":"feea0d", "type":"chair_lift", "seats":4, "fixed":true },
+    { "id":"ts-combettes", "name":"Combettes", "source":"19460e", "type":"chair_lift", "seats":3, "fixed":true },
+    { "id":"tk-millerette", "name":"Millerette", "source":"5b57fe", "type":"platter", "seats":1 },
+    { "id":"tk-snowpark", "name":"Snowpark", "source":"7281bf", "type":"drag_lift", "seats":2 },
+    { "id":"tk-tommelet", "name":"Tommelet", "source":"fdf4b5", "type":"platter", "seats":1 },
+    { "id":"tk-vezaille", "name":"Vezaille", "source":"515937", "type":"platter", "seats":1 }
+  ],
+  "links": [
+    "014ba5","1ad3f6","333059","590a80","fa034d",
+    "cd002b","c07ccc","960770","ca073c","fb441c","a7d65c","b6dce9","0938f4"
+  ],
+  "extra": {}
+}

@@ -1,0 +1,53 @@
+{
+  "pistes": [
+    { "id": "premiere-glisse", "name": "1ère Glisse Vallandry", "colour": "green", "paths": [["d00dd0",0,5],"3c3fda","45f7ee","8f735b"] },
+    { "id": "premiers-virages", "name": "1ers Virages Vallandry", "colour": "green", "paths": ["68576e"] },
+    { "id": "cabri", "name": "Cabri", "colour": "green", "paths": ["2836e5",["bcd386",2,5],"db3cda"] },
+    { "id": "barmont", "name": "Barmont", "colour": "blue", "paths": ["333f5c","76c225","b802c9","f6a971"] },
+    { "id": "belvedere-1", "name": "Belvédère 1", "colour": "blue", "paths": [["7e4ac7",5,48],"543a88","9c0e45","32c8d2"] },
+    { "id": "foret-1", "name": "Forêt 1", "colour": "blue", "paths": ["6e42d2","394a98","fccfa7","bed8a2","fa95a1","7ef884"] },
+    { "id": "foret-2", "name": "Forêt 2", "colour": "blue", "paths": ["b2ccc0","608c29","998a32","62e696","af864a"] },
+    { "id": "grive", "name": "Grive", "colour": "blue", "paths": ["407cea"] },
+    { "id": "maitaz", "name": "Maïtaz", "colour": "blue", "paths": ["c57449","eeb537"] },
+    { "id": "parchey", "name": "Parchey", "colour": "blue", "paths": ["962d92","38dca4","ea9a3a",["9ce641",8,25],"9a9d45"] },
+    { "id": "plan-bois", "name": "Plan Bois", "colour": "blue", "paths": ["22fa3e","75d0e9","e9f486","317d7a"] },
+    { "id": "poney", "name": "Poney", "colour": "blue", "paths": ["057e07",["9ce641",0,8],"186bad","45e6df","164409"] },
+    { "id": "renard", "name": "Renard", "colour": "blue", "paths": ["3a9172","90fc3a","ba5880"] },
+    { "id": "rhodos", "name": "Rhodos", "colour": "blue", "paths": ["6cbc02"] },
+    { "id": "traversee-3", "name": "Traversée 3", "colour": "blue", "paths": ["8751d1","39f1cc","c635e9","270b02","b017ae"] },
+    { "id": "aigle", "name": "Aigle", "colour": "red", "paths": ["35ac6c","2bbdfc"] },
+    { "id": "belette", "name": "Belette", "colour": "red", "paths": ["f2ec80"] },
+    { "id": "combe", "name": "Combe", "colour": "red", "paths": ["cbcdf3","bb1808","d08851"] },
+    { "id": "morey", "name": "Morey", "colour": "red", "paths": ["5923cb"] },
+    { "id": "myrtilles", "name": "Myrtilles", "colour": "red", "paths": ["d58ae8","d15277","9e0f96","bda051"] },
+    { "id": "ours", "name": "Ours", "colour": "red", "paths": ["fab590","43f434","85b06e","06774a"] },
+    { "id": "ourson", "name": "Ourson", "colour": "red", "paths": ["d884be"] },
+    { "id": "perdrix", "name": "Perdrix", "colour": "red", "paths": ["pv-perdrix"] },
+    { "id": "bosses", "name": "Bosses", "colour": "black", "paths": ["da8160"] },
+    { "id": "ecureuils", "name": "Écureuils", "colour": "black", "paths": ["9dea84","bd8886","d4933b","56f3a9","440941","502c30","ae9c9f","8a0148"] }
+  ],
+  "lifts": [
+    { "id": "tc-televillage", "name": "Télévillage", "source": "faeb78", "type": "gondola", "seats": 10 },
+    { "id": "tc-vallandry", "name": "Vallandry", "source": "183c25", "type": "gondola", "seats": 10 },
+    { "id": "ts-derby", "name": "Derby", "source": "124cf4", "type": "chair_lift", "seats": 6, "fixed": false },
+    { "id": "ts-grizzly", "name": "Grizzly", "source": "d75cff", "type": "chair_lift", "seats": 6, "fixed": false },
+    { "id": "ts-peisey", "name": "Peisey", "source": "9c746d", "type": "chair_lift", "seats": 6, "fixed": false },
+    { "id": "ts-2300", "name": "2300", "source": "1667d5", "type": "chair_lift", "seats": 4, "fixed": true },
+    { "id": "ts-parchey", "name": "Parchey", "source": "148274", "type": "chair_lift", "seats": 4, "fixed": true },
+    { "id": "tk-premiers-virages", "name": "Premiers Virages", "bulletin": "1ER VIRAGES", "source": "4d7126", "type": "platter", "seats": 1 },
+    { "id": "tk-cabri", "name": "Cabri", "source": "dcb5a5", "type": "platter", "seats": 1 },
+    { "id": "tapis-premiere-glisse", "name": "1ère Glisse", "source": "4ca6b6", "type": "magic_carpet" }
+  ],
+  "links": [
+    "26360d","1ac992","79666f","b87584","9c9c9d","698eb6","967b77",
+    "3a4023",["bcd386",0,2],["bcd386",5,11],"72477d","fb3386","5c2a83",
+    "779882","5bcb68","d8a11f","8b4d65","c06ee6","840874","82b26c","c3aaa8",
+    "97097d","5a7cfa","edc3cc","ee1b43","d78d05","23b9fc"
+  ],
+  "extra": {
+    "pv-perdrix": {
+      "source": "2026–27 operator plan, Perdrix on the north side of 2300. Approximate centreline on the IGN orthophoto and RGE ALTI open slope between surveyed 79666f[2] and 1667d5[0].",
+      "points": [[-1618.6,-2382.4],[-1646,-2379],[-1690,-2366],[-1745,-2344],[-1822,-2317],[-1904,-2291],[-1974,-2258],[-2050,-2238],[-2123,-2210],[-2196,-2195],[-2241,-2179],[-2262.5,-2188.5]]
+    }
+  }
+}

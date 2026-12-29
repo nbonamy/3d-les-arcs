@@ -1,0 +1,42 @@
+{
+  "villages": [[1360,307,142],[1700,149,177],[1923,301,112]],
+  "landmarks": [
+    { "name":"La Passerelle", "type":"summit", "at":[2928,-2062], "model":"passerelle", "front":356, "clearance":13 },
+    { "name":"Terrasse de Varet", "type":"picnic", "at":[2040,-1679], "model":"varet", "front":305, "clearance":14 },
+    { "name":"Le Spot", "type":"hut", "at":[23,-2209], "model":"spot", "front":4, "clearance":16 },
+    { "name":"Balcon sur les nuages", "type":"picnic", "at":[47,-2165], "model":"balcon", "front":17, "clearance":9 },
+    { "name":"Les Chalets de l’Arc", "type":"hut", "at":[1400,-265], "model":"chalets", "front":221, "clearance":18 },
+    { "name":"Bulle Café", "type":"hut", "at":[1104,-704], "model":"bulle", "front":44, "clearance":15 },
+    { "name":"L’Aiguille Rouge", "type":"village", "at":[1748,150], "model":"aiguille", "front":129, "clearance":35 },
+    { "name":"Place de l’Horloge", "type":"village", "at":[1392,269], "model":"horloge", "front":248, "clearance":13 },
+    { "name":"Le Prince des Cimes", "type":"village", "at":[1382,188], "model":"prince", "front":251, "clearance":21 },
+    { "name":"Chalet Pré Saint-Esprit", "type":"hut", "at":[1889,1414], "model":"pre", "front":92, "clearance":14 }
+  ],
+  "features": [
+    {"at":[-88.07,-1760.17],"model":"pennant","front":133.29,"clearance":2,"line":"arc-2000/boarder-bleu","colour":"blue"},
+    {"at":[-71.61,-1742.7],"model":"pennant","front":133.29,"clearance":2,"line":"arc-2000/boarder-bleu","colour":"blue"},
+    {"at":[-131.18,-1525.4],"model":"pennant","front":200.62,"clearance":2,"line":"arc-2000/boarder-bleu","colour":"blue"},
+    {"at":[-108.72,-1533.85],"model":"pennant","front":200.62,"clearance":2,"line":"arc-2000/boarder-bleu","colour":"blue"},
+    {"at":[-42.9,-1606.45],"model":"pennant","front":216.66,"clearance":2,"line":"arc-2000/boarder-rouge","colour":"red"},
+    {"at":[-23.64,-1620.78],"model":"pennant","front":216.66,"clearance":2,"line":"arc-2000/boarder-rouge","colour":"red"},
+    {"at":[-55.58,-1486.34],"model":"pennant","front":230.79,"clearance":2,"line":"arc-2000/boarder-rouge","colour":"red"},
+    {"at":[-40.41,-1504.94],"model":"pennant","front":230.79,"clearance":2,"line":"arc-2000/boarder-rouge","colour":"red"},
+    { "at":[2952,-2044], "model":"vigie", "front":300, "clearance":8 },
+    { "at":[2435,-2936], "model":"vigie", "front":112, "clearance":8 },
+    { "at":[2043,-1660], "model":"tyrolienne", "front":352, "clearance":7 },
+    { "at":[1440,-217], "model":"st-jacques", "front":166, "clearance":6 },
+    { "at":[1703,190], "model":"belambra", "front":181, "clearance":31 },
+    { "at":[1746,28], "model":"cime", "front":1, "clearance":25 },
+    { "at":[1637,22], "model":"taj", "front":40, "clearance":16 },
+    { "at":[1885,299], "model":"club", "front":179, "clearance":31 },
+    { "at":[1947,307], "model":"residence", "front":194, "clearance":25 },
+    { "at":[1991,300], "model":"residence", "front":179, "clearance":25 },
+    { "at":[1320,206], "model":"hameau", "front":83, "clearance":22 },
+    { "at":[1296,262], "model":"refuge", "front":174, "clearance":22 },
+    { "at":[1403,361], "model":"manoir", "front":274, "clearance":21 },
+    { "at":[1352,377], "model":"lys", "front":59, "clearance":15 },
+    { "at":[1331,415], "model":"marie", "front":131, "clearance":24 },
+    { "at":[1407,282], "model":"cascade", "front":248, "clearance":19 },
+    { "at":[1878,1390], "model":"belliou", "front":10, "clearance":10 }
+  ]
+}

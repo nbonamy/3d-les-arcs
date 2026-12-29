@@ -1,91 +1,67 @@
-# Arc 1600 and Arc 1800 survey
+# Les Arcs and Peisey-Vallandry survey
 
 ## Coverage
 
 [Les Arcs’ winter plan](https://www.lesarcs-peiseyvallandry.com/en/lifts-opening-slopes-status), its [2026–27 edition](https://downloads.ctfassets.net/4a1jxa5u6hbl/2nNfSpPQn4frYV2WfZtBFX/42d51de4a941266997b5655553555597/PlanPistesLesArcs2027_avec_Legende-HD.pdf) and the [operator bulletin](https://bulletinv3.lumiplan.pro/bulletin.php?isSoir=false&lang=fr&station=les-arcs) determine the names, sectors, chair types and grades. The inventory was checked on 29 December 2026. The game has its own weather and opens every included line.
 
-The [catalog](../public/les-arcs/catalog.json) counts each playable name once. Seven blues, five reds and one black cover 17.78 km of marked edge geometry, including branches. Some pistes are playable in part. The lengths describe this network and have no bearing on the operator's published totals.
+The [catalog](../public/les-arcs/catalog.json) has a distinct entry for every downhill and slalom row in the five sector tables. The detailed bulletin provides the checklist, even where an overall promotional total differs. Print the current comparison with `python3 tools/bulletin.py .check/listing.html`.
 
-| Sector | Reachable terrain | Limits |
-| --- | --- | --- |
-| [Arc 1600](../public/les-arcs/sectors/arc-1600/network.json) | Belvédère 3, Arpette 1, Mont Blanc, Cachette, Clair Blanc and Fond Blanc | Mont-Blanc and Cachette exits to the Arpette crossing, forest below the crossing to Plan Devin, plus the two steep lines from the Arpette ridge |
-| [Arc 1800](../public/les-arcs/sectors/arc-1800/network.json) | Belvédère 2, Chantel, Arpette 2 and 3, Col des Frettes, Froide Fontaine and Carreley | Belvédère from the crossing to Chantel and the Carreley queue, plus the ridge and western slopes back to the crossing or Arpette chair |
+| Sector and inventory | Green | Blue | Red | Black | Total | Lifts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Arc 1600](sectors/arc-1600.md) | 3 | 10 | 5 | 3 | 21 | 10 |
+| [Arc 1800](sectors/arc-1800.md) | 3 | 8 | 12 | 0 | 23 | 10 |
+| [Arc 1950 and Arc 2000](sectors/arc-2000.md) | 4 | 16 | 9 | 11 | 40 | 18 |
+| [Villaroger](sectors/villaroger.md) | 1 | 3 | 2 | 1 | 7 | 4 |
+| [Peisey-Vallandry](sectors/peisey-vallandry.md) | 3 | 12 | 8 | 2 | 25 | 10 |
+| **Domain** | **14** | **49** | **36** | **17** | **116** | **52** |
 
-### Lift exits
+The 115 downhill entries and red Tétras stadium account for 544 signed sections. Their centrelines measure **161.53 km** in the game, including alternate branches. The 163 unsigned approaches, traverses and station links cover 17.05 km. The map also includes 3.06 km across the two [Boarder 2000 courses](https://www.lesarcs.com/fr/boardercross) and one shared [SPARK](https://www.lesarcs.com/fr/spark-snowpark-and-summerpark) corridor. These three activity lines count in the ski-day log separately from the Passport. The marked plan locates Boarder 1800 but the available survey does not establish a course through that part of the golf slopes. Lengths describe in-game geometry only.
 
-Use the start ID in `?start=ID`. The table gives ground elevations at the boarding target and the safe downhill start in metres. The surveyed cable endpoints are separate. Chair capacities come from the lift records and [lift inventory](https://www.skiresort.fr/domaine-skiable/les-arcs-peisey-vallandry-paradiski/remontees-mecaniques/). All four are detachable.
+### Lifts and boarding
 
-| Start ID | Lift ID | Seats | Load → exit | Departure edge | Distance from cable ends, load / exit |
-| --- | --- | ---: | --- | --- | --- |
-| `cachette` | `arc-1600/ts-cachette` | 4 | 1,623 → 2,171 | `arc-1600/belvedere` | 24 / 30 m |
-| `mont-blanc` | `arc-1600/ts-mont-blanc` | 6 | 1,628 → 2,270 | `arc-1600/mont-blanc-exit` | 15 / 39 m |
-| `arpette` | `arc-1600/ts-arpette` | 6 | 2,027 → 2,413 | `arc-1800/arpette-exit` | 17 / 30 m |
-| `carreley` | `arc-1800/ts-carreley` | 6 | 1,794 → 2,383 | `arc-1800/carreley-exit` | 20 / 31 m |
+Choose a start with `?start=ID`. The sector pages above list the [start IDs](../src/domain.json) and model details. Ten gondola or aerial tram installations, 24 chairs, 12 surface tows, five carpets and the funicular have 52 shared map, queue and Passport identities. The [lift directory](https://www.skiresort.fr/domaine-skiable/les-arcs-peisey-vallandry-paradiski/remontees-mecaniques/) supplements the recorded capacities.
 
-The operator assigns the Arpette chair to Arc 1600 and Arpette 3 to Arc 1800. The sign and photo sector follow the piste underfoot. Carreley and Cachette are each both a chair name and a red piste. Use the **Lifts** tab to pin either chair. Prompts can appear a few metres before the load target.
+[Stations](../tools/stations.py) specifies each load, downhill departure and first edge. The 57 boarding points include both ends of Funiculaire, Télévillage, Dahu and Cabriolet, and the uphill stop at Les Granges. The terrain and track continue through Montrigon. Its shelter is scenery. A lift action goes directly to the chosen exit. The two panoramic trains are static models.
+
+Boarding positions sit within 26 m of the relevant survey endpoint or intermediate line. Piste ends stop clear of lift machinery. Unsigned connections represent open snow and transfers on foot, including short uphill sections between the funicular and Plan Devin and between Télévillage and the Plan Peisey snow front. They grant no extra piste credit.
 
 ### Shared snow
 
-[foundation.json](../public/les-arcs/foundation.json) owns the junctions. Positions are metres east and north. Each sector uses the same nodes and terrain samples, including on approaches from opposite directions.
+[The foundation](../public/les-arcs/foundation.json) holds 52 nodes used by more than one sector. The complete graph has 479 nodes and 710 edges. Each crossing shares one position and ground height. Signs and photo stamps follow the piste underfoot. For example, Arpette belongs to Arc 1600 and unloads on Arc 1800’s Arpette 3.
 
-| Shared node | E | N | Height | Connection |
+| Junction | E | N | Ground | Connection |
 | --- | ---: | ---: | ---: | --- |
-| `hub/belvedere-arpette` | −826.2 | 963.5 | 2,070 | Belvédère 3 → 2 and Arpette 2 → 1 at one surveyed vertex |
-| `hub/arpette-junction` | −1,082.2 | 577.7 | 2,028 | Belvédère, the western Arpette branch and Froide Fontaine converge above the queue |
-| `hub/arpette-load` | −1,093 | 536 | 2,027 | Arpette approach to chair |
-| `hub/arpette-top` | 125.6 | 235.1 | 2,413 | Chair to Arpette 3 |
-| `hub/fond-blanc` | 137.3 | 212.4 | 2,413 | Black Fond Blanc turn |
-| `hub/clair-blanc` | 78.2 | 150.7 | 2,406 | Red Clair Blanc turn |
-| `hub/arpette-2` | −244 | 577.9 | 2,214 | Clair Blanc returns to Arpette |
+| `hub/belvedere-arpette` | −826.2 | 963.5 | 2,070 | Belvédère 3 → 2 and Arpette 2 → 1 |
+| `hub/453530-0` | −1,410.4 | 257.0 | 1,916 | Belvédère 2 → 1 or Chantel |
+| `hub/659ba9-0` | −2,110.0 | −750.5 | 1,861 | Maïtaz from Peisey-Vallandry towards Arc 1800 |
+| `hub/arcabulle-top` | 53.2 | −2,131.2 | 2,542 | Col de la Chal and the transfer to Tuffes |
+| `hub/89cda7-30` | 2,640.5 | 63.3 | 2,488 | Black Aiguille Rouge → red Aiguille Rouge or Combes |
+| `hub/comborciere-top` | 294.1 | 1,797.3 | 2,313 | Comborcière chair → Belvédère 4 |
 
-## From survey records to pistes
+## From records to pistes
 
-The frozen [survey extract](../public/les-arcs/survey.json) contains the full OpenSkiMap feature IDs, contributing OpenStreetMap IDs, projected points and recorded elevations. The global 21 December 2026 snapshot contains 317 downhill lines, 20 downhill polygons and 48 lift lines with Les Arcs area ID `dec537b602584db89d89ab114a619f1ae356398e`. [The extractor](../tools/survey.py) keeps 23 lines and four chairs with operating status. It rejects missing, ambiguous or resized records. Retired or superseded alignments get no extra name or boarding point. An unselected line outside the connected slice is simply out of scope. Area polygons are useful for checking the width of a snow front.
+The frozen [survey extract](../public/les-arcs/survey.json) records full OpenSkiMap feature IDs, contributing OpenStreetMap IDs, projected points and archived elevations. The global 21 December 2026 snapshot contains 317 downhill lines, 20 downhill polygons and 48 lift lines with Les Arcs area ID `dec537b602584db89d89ab114a619f1ae356398e`. [The extractor](../tools/extract.py) also selects nearby features geographically, including recent installations and lines with other or missing area tags. Only the [sector manifests](../tools/sectors) nominate lines for the game.
 
-- **Every marked segment** follows a directed adjacent pair from the selected records. The 39 marked edges contain 547 such pairs. The four short unmarked approaches (24–71 m) keep the last sign and grade. Piste widths are estimates in metres.
-- **Belvédère** uses `a1f373` from vertex 19 and part of `7e4ac7`. Vertex 95 equals Arpette `47503c` vertex 63, where the 3/2 and 2/1 labels change. The upland section above Mont-Blanc and the continuation beyond Chantel are outside this slice. Breaks between printed numbers are approximate where the centreline only gives a family name.
-- **Arpette** uses the ridge, hairpin alternatives and lower branches of the same family. The split between 3 and 2 is at Clair Blanc’s return. The short unlabelled surveyed Carreley departure `de12c5` leads directly onto Arpette 3 and carries its sign. The two Col des Frettes records form one red. The Carreley red rejoins Froide Fontaine before the lower junction.
-- **Mont Blanc** joins `7a2c1f` and `740757`. [Pierre Blanche 2](https://www.lesarcs.com/en/ski-touring-course-arc-1600-la-pierre-blanche-2) is a touring ascent with a Mont Blanc descent. It earns no second downhill stamp. The two queues separate on the Plan Devin apron. The Mont-Blanc lane stays within the groomed polygon `c187c0`. Cachette stops short of its terminal. The other approaches use parts of `a069c0` and `d70c6d`, with lateral clearance for passing traffic at Arpette.
-- **Fond Blanc** combines `03e232`, `1b5fe3` and the short easier runout `695e5d`. The operator lists one black. The label changes to red Clair Blanc at their junction.
+- **Lift selection.** The listed ski area omits the funicular, Pré St Esprit, Villaroger gondola and two beginner carpets present in the global file. The game uses those records. The unlisted Tétras tow and the Vanoise Express crossing to La Plagne have no boarding points here. The Azuré installation uses an estimated axis at the current upper station in Villaroger.
+- **Line selection.** The 416 lines comprise 410 operating survey records and six estimates. `approximate` marks the inferred axes for Les Coqs, Stade de slalom Tétras, 1ère Glisse 1800, 1ers Virages 1800, Perdrix and 1ère Glisse Villaroger. Their local evidence and the Azuré references are on the sector pages. The Aiguille Rouge summit walk has a short unmarked game return. Widths, splits between numbered runs and some sign assignments on unnamed fragments are approximate.
+- **Assembly.** [The network builder](../tools/network.py) joins adjacent projected vertices from the referenced intervals, splits them at junctions and assigns one owning sector per edge. The only off-survey vertices allowed on signed lines are terminal approaches. The [stable names](../tools/markers.json) retain the original identifiers for key junctions and exits.
+- **Passport.** A continuous 100 m earns a piste. Five short practice runs use 65% of the mapped length rounded down to whole metres. The Passport lists the individual distances. Transfers, fragments of a longer descent, hiking approaches and the park lines earn no additional downhill stamps.
 
 ## Relief and projection
 
-Use WGS 84 azimuthal equidistant centred at 6.81° E, 45.57° N. Renderer Z is negative north. [The projection](../src/projection.js) faces southeast. With `e,n` in metres and elevation `z`, map coordinates run from the top left to the bottom right.
+Coordinates are metres east and north in WGS 84 azimuthal equidistant centred at 6.81° E, 45.57° N. Renderer Z is negative north. [The projection](../src/projection.js) faces across the domain from Bourg-Saint-Maurice. It uses a shallow cylindrical view for the central ridge and compresses the distant valley floor below Les Granges.
 
-```text
-across = −0.36 e − 0.933 n
-depth  =  0.933 e − 0.36 n
-u      =  0.65 + across / 4450
-v      =  0.29 − (0.50 depth + 0.94 (z − 2100)) / 3000
-```
+[The map builder](../tools/map.js) samples the snow surface, rounds projected coordinates to ten-thousandths from the top left and checks the start pins against the exits. It builds [the overlay](../public/les-arcs/overview.json) and the [start and installation list](../src/domain.json). The [painted underlay](artwork.md) is illustrative. The live position, piste lines and start pins share one projection.
 
-[The map builder](../tools/map.js) samples the actual snow surface and rounds to ten-thousandths. It checks every summit pin against the departure node and rebuilds [overview.json](../public/les-arcs/overview.json). The [painted underlay](artwork.md) compresses distant ridges. The projection of surveyed lines, pins and the live position is shared.
-
-- © IGN, France, retrieved 29 December 2026 under [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). [RGE ALTI](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_RGE-ALTI) level 14 supplies the ground and [MNS](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_MNS-CORREL) level 15 gives canopy estimates from their difference. The 4 m playable grid spans [−3072, 1024] east and [−1024, 3840] north. Tiles share boundary samples and receive a light Gaussian filter with a standard deviation of 0.74 cells. The median absolute difference at 729 recorded line and lift vertices is 0.27 m, the 95th percentile 0.97 m and the largest 1.74 m. These values measure alignment with the archive.
-- [BD TOPO](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO) provides roads, named streams, 305 simplified building footprints and summit names. The game filters the footprints against the network and scenery. The result has 284 background blocks plus local landmark models. [Peak pins](../src/peaks.json) use nearby high points of the relief around the named locations. The [Mont Blanc measurement](https://www.geometre-expert.fr/actualite/quand-les-geometres-experts-mesurent-le-toit-de-leurope-lexcellence-collective-au-service-des-territoires/) is rounded to a metre.
+- © IGN, France, retrieved 29 December 2026 under [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). [RGE ALTI](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_RGE-ALTI) level 14 supplies the ground and [MNS](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_MNS-CORREL) level 15 gives canopy estimates from their difference. The 4 m grid spans [−5120, 5632] east and [−3840, 5632] north. Tiles share boundary samples and receive a light Gaussian filter with a standard deviation of 0.74 cells. The median absolute difference at 6,961 archived line and lift vertices is 0.30 m and the 95th percentile is 1.04 m. The largest difference, 6.76 m, is on the unsigned connection `c07ccc`. These values measure alignment with the archive.
+- [BD TOPO](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO) provides roads, named streams, 2,729 simplified building footprints and summit names. After filtering the footprints against the network and scenery, 2,507 background blocks remain alongside the local landmark models. [The 34 summit pins](../src/peaks.json) carry their IGN feature identifiers. [The peak survey](../tools/peaks.py) finds the crest in a 200 m square around each place label. Aiguille Rouge and Aiguille Rousse display their published heights from the winter plan. The [Mont Blanc measurement](https://www.geometre-expert.fr/actualite/quand-les-geometres-experts-mesurent-le-toit-de-leurope-lexcellence-collective-au-service-des-territoires/) is rounded to a metre.
 - The wider 32 m and 128 m grids blend into [Copernicus DEM GLO-30](https://doi.org/10.5270/ESA-c5d3d65) beyond the local IGN coverage. Fine summit tiles retain distinct profiles. Mont Blanc uses the cross-border surface. See the [credits and licence notices](../public/les-arcs/credits.html) for the applicable Copernicus notice.
 
 ## Reproduce the inputs
 
-The local game builds directly from the files under `public/les-arcs` and `src`. To inspect or extend the survey, use the commands below from the repository root. Keep downloaded inputs in ignored `.check/`. [Source requests](../tools/sources.py) use Géoplateforme WMTS and WFS and the public Copernicus DEM bucket. They use the on-disk cache first.
+The local game builds directly from `public/les-arcs` and `src`. For an offline network check use `python3 tools/network.py --check` and `node tools/map.js --check`. The [data tools](../tools/sources.py) consult their disk caches first. Place raw downloads in ignored `.check/`. The IGN sources use Géoplateforme WMTS and WFS. The horizon uses the public Copernicus DEM bucket.
 
-```sh
-mkdir -p .check/tour
-curl -fsSL 'https://bulletinv3.lumiplan.pro/bulletin.php?isSoir=false&lang=fr&station=les-arcs' -o .check/listing.html
-python3 tools/bulletin.py .check/listing.html
-uv venv --python 3.12 .check/venv
-uv pip install --python .check/venv/bin/python -r tools/requirements.txt
-. .check/venv/bin/activate
-python tools/survey.py
-python tools/valley.py
-python tools/terrain.py
-python tools/relief.py
-npm run map
-npm test
-npm run build
-```
-
-Only `survey.py` needs the two global archives. Skip that command when using the frozen local extract. To check a new snapshot, download [runs](https://tiles.openskimap.org/geojson/runs.geojson) and [lifts](https://tiles.openskimap.org/geojson/lifts.geojson) as GeoJSON and gzip them under `.check/tour/` with the names below. Preserve the earlier files for comparison. Records change over time, so review all changed IDs, line directions, junction indices and status against the winter plan before replacing the packaged data.
+The extractor reads [runs](https://tiles.openskimap.org/geojson/runs.geojson) and [lifts](https://tiles.openskimap.org/geojson/lifts.geojson) as gzipped GeoJSON with one feature per line. Save both under `.check/tour/`. For a new snapshot, preserve the original archives and compare IDs, vertex indices, operating status and directions against the current winter plan.
 
 | Cached file | SHA-256 of the supplied gzip |
 | --- | --- |
@@ -94,9 +70,32 @@ Only `survey.py` needs the two global archives. Skip that command when using the
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [OpenSkiMap](https://openskimap.org/). The derived database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The in-game **Map credits** page links to the extract, catalog, geometry, scenery, terrain and building files directly.
 
-## Next connections
+With dependencies installed as in the [quick start](../README.md#run-locally), use Python 3.12 and the WebP command-line encoder `cwebp`. The first three commands update the independent bulletin check. To rebuild with the frozen survey, skip `extract.py` and `low-rails.py`, and omit `--refresh`.
 
-1. **Arc 2000 via Edelweiss and Bois de l’Ours.** Edelweiss `ab1fff` starts at vertex 6 of `arpette-haut` (−92.1, 27.7). Follow `f18c38`, `69adef`, `fe81de` and `45d1cb` towards the base of chair `a90beb`, whose upper terminal is beside the Arpette ridge. Widen the 4 m terrain eastward and survey the load and exit before adding this loop.
-2. **Arc 1800 towards Peisey–Vallandry.** Continue `7e4ac7` beyond Chantel through the Belvédère sections. Check the connections to the two Transarc stages (`7fbe30` and `63ec29`) and the southbound route to Belvédère 1. Extend the southern terrain and redraw the underlay with the new extents.
+```sh
+mkdir -p .check/tour
+curl -fsSL 'https://bulletinv3.lumiplan.pro/bulletin.php?isSoir=false&lang=fr&station=les-arcs' -o .check/listing.html
+python3 tools/bulletin.py .check/listing.html
+uv venv --python 3.12 .check/venv
+uv pip install --python .check/venv/bin/python -r tools/requirements.txt
+. .check/venv/bin/activate
+python tools/extract.py
+python tools/network.py --refresh
+python tools/sectors/low-rails.py
+python tools/peaks.py
+python tools/valley.py
+python tools/terrain.py
+python tools/relief.py
+node tools/tour/bake.js
+npm run map
+npm test
+npm run build
+```
 
-Keep new crossings in the foundation and give each sector its own network, models, activities and tests. Only count a new piste once it has a continuous downhill approach, a reachable exit and an earnable Passport stamp.
+## Checks
+
+- `npm test` checks the geometry, grades, map projection, transfer directions, station approaches, scenery, traffic and activities. Steering tests use the shared simulation from lift exits with skis and snowboard. They obtain every piste and lift stamp, collect every star, visit the hidden locations, clear the stadium and land all 20 side hits.
+- Run `npm run preview` and then `npm run test:browser` in a second terminal. The suite drives Chromium with keyboard and touch events. It reads the rider’s position and day log without changing the course, speed or position. The [Grand tour](routes.md#grand-tour) uses one map selection, nine lift actions and a photo in each sector. Short loops exercise alternate crossings and the two-ride badge. Separate checks cover every map start, both directions on the valley and village transfers, lunch, the summit, three park jumps, all 14 Tétras gates and the return to Charmettoger, the [three competition modes](competition.md), phone layout and Passport backup. Two tabs share a local multiplayer room through the built-in SharedWorker.
+- Run `node tests/browser/grand-tour.js` for the snowboard trip from a blank Passport in Basic mode. It checks the nine boarding stamps, all five photographs and the Grand tour badge in a single outing.
+- For a second touch check on WebKit, install it with `npx playwright install webkit` and run `node tests/browser/webkit.js` against the same preview. Ride down to Bourg-Saint-Maurice and back, order tartiflette, rejoin Forêt 2 and open the Passport.
+- The browser harness stubs analytics, sockets, scores and server calls. It fails on unexpected external requests. Screenshots and `result.json` stay in `.check/browser/`.

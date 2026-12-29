@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { graph, terrain, course, catalog, survey } from '../tools/mountain.js'
+import { station, circuit } from './routes.js'
 import { resort, startFrom } from '@nbonamy/3d-snow-sim'
 import { rides } from '@nbonamy/3d-snow-sim/rides.js'
 import { start, advance } from '@nbonamy/3d-snow-sim/run.js'
@@ -10,31 +11,40 @@ import { boards } from '@nbonamy/3d-snow-sim/explore/wayfinding.js'
 
 const distance = ([x, y], [e, n]) => Math.hypot(x - e, y - n)
 
-test('Les Arcs has one survey, two sectors and its own inventory', () => {
+test('the winter inventory is exactly 115 named downhill pistes, Tétras and 52 lifts', () => {
   assert.equal(resort.id, 'les-arcs')
   assert.equal(resort.data, resort.id)
   assert.equal(terrain.id, resort.id)
   assert.deepEqual(terrain.origin, [6.81, 45.57])
   assert.deepEqual(rides, ['skis', 'board'])
-  assert.deepEqual(resort.sectors, { 'arc-1600': 'Arc 1600', 'arc-1800': 'Arc 1800' })
   assert.deepEqual(catalog.sectors, resort.sectors)
-  const pistes = Object.values(catalog.pistes)
-  assert.equal(new Set(pistes.map(p => p.name)).size, pistes.length)
-  assert.equal(new Set([...graph.lifts.values()].map(l => l.name)).size, graph.lifts.size)
-  assert.deepEqual(resort.counts, {
-    pistes: pistes.length, blacks: pistes.filter(p => p.colour === 'black').length, lifts: graph.lifts.size,
-  })
+  const totals = {
+    'arc-1600': [21, 10], 'arc-1800': [23, 10], 'arc-2000': [40, 18],
+    villaroger: [7, 4], 'peisey-vallandry': [25, 10],
+  }
+  assert.deepEqual(Object.keys(catalog.sectors), Object.keys(totals))
+  for (const [sector, counts] of Object.entries(totals)) {
+    const entries = group => Object.keys(group).filter(id => id.startsWith(sector + '/'))
+    assert.deepEqual([entries(catalog.pistes).length, entries(catalog.lifts).length], counts)
+  }
+  assert.deepEqual(resort.counts, { pistes: 116, blacks: 17, lifts: 52 })
+  assert.deepEqual(Object.keys(catalog.mapPistes), ['arc-1600/spark', 'arc-2000/boarder-bleu', 'arc-2000/boarder-rouge'])
+  assert.equal(Object.values(catalog.pistes).filter(p => p.training).length, 1)
+  assert.equal(Object.values(catalog.pistes).filter(p => p.colour === 'black').length, 17)
   assert.deepEqual(new Set(Object.keys(catalog.lifts)), new Set(graph.lifts.keys()))
   assert.deepEqual(new Set(resort.starts.map(s => s.lift)), new Set(graph.lifts.keys()))
   assert.equal(startFrom(''), 'cachette')
   assert.equal(startFrom('?start=carreley'), 'carreley')
   for (const row of [...Object.values(survey.lines), ...Object.values(survey.lifts)]) {
-    assert.match(row.id, /^[0-9a-f]{40}$/)
-    assert.ok(row.osm.length)
+    if (row.approximate) assert.ok(row.source.length > 30)
+    else {
+      assert.match(row.id, /^[0-9a-f]{40}$/)
+      assert.ok(row.osm.length)
+    }
   }
 })
 
-test('all pistes connect a lift exit to a queue and can earn 100 m of credit', () => {
+test('all junctions link in both directions and each marked line meets its visit distance', () => {
   const first = graph.lifts.get('arc-1600/ts-cachette').to
   for (const node of graph.nodes.values()) {
     if (node === first) continue
@@ -42,16 +52,20 @@ test('all pistes connect a lift exit to a queue and can earn 100 m of credit', (
   }
   const eligible = new Set()
   for (const e of graph.edges.values()) {
-    if (e.length >= 100 && e.piste) eligible.add(e.piste)
-    assert.ok(e.drop > -1, e.id + ' climbs ' + -e.drop)
+    if (e.piste) {
+      const goal = graph.pistes[e.piste].visitMetres ?? 100
+      assert.ok(goal > 0 && goal <= 100)
+      if (e.length >= goal) eligible.add(e.piste)
+      assert.ok(e.drop > -1, e.id + ' climbs ' + -e.drop)
+    }
     for (let d = 0; d < e.length; d += 4) {
       const p = e.at(d)
       const h = course.ground(p.e, p.n)
-      assert.ok(h > 1600 && h < 2430, e.id)
+      assert.ok(h > 780 && h < 3230, e.id)
       assert.ok(graph.locate(p.e, p.n).distance < .01, e.id)
     }
   }
-  assert.deepEqual(eligible, new Set(Object.keys(catalog.pistes)))
+  assert.deepEqual(eligible, new Set(Object.keys(graph.pistes)))
 })
 
 test('the two continuous routes meet at the same snow and point towards opposite bases', () => {
@@ -73,44 +87,59 @@ test('the two continuous routes meet at the same snow and point towards opposite
   for (const { blades } of signs) assert.deepEqual(new Set(blades.map(b => b.name)), new Set(['Arpette 1', 'Belvédère 2']))
 })
 
-test('chairs have clear loading signs, deliberate boarding and downhill departures', () => {
+test('after choosing Grizzly once, the guide carries the tour through to Cachette', () => {
+  for (const [edge, id] of Object.entries(resort.liftHints)) {
+    assert.ok(graph.edges.has(edge) && graph.lifts.has(id), edge)
+  }
+  for (let i = 1; i < circuit.length - 1; i++) {
+    const { exit, to } = station(circuit[i])
+    const next = station(circuit[i + 1])
+    if (to.lifts.includes(next)) continue
+    const suggested = hint(graph, exit)
+    assert.equal(suggested?.id, next.id, exit.id)
+    assert.ok(itinerary(exit.to, next.from).every(e => e.segments), exit.id)
+  }
+})
+
+test('every start uses its surveyed lift and every loading area chooses the right direction', () => {
   const signs = loadingSigns(graph, course.ground)
-  assert.equal(signs.length, graph.lifts.size)
+  assert.equal(signs.length, 57)
+  assert.equal(graph.queues.length, 57)
   for (const s of resort.starts) {
-    const lift = graph.lifts.get(s.lift)
-    const { from, to, points, exit, id } = lift
+    const { exit, type, to, name, rise } = graph.lifts.get(s.lift)
+    assert.equal(startFrom('?start=' + s.id), s.id)
     assert.equal(s.departure, exit.id)
-    assert.equal(s.name, lift.name)
-    assert.equal(s.piste, exit.sign[1])
+    assert.equal(s.type, type)
+    assert.equal(s.name, name)
+    if (exit.sign) assert.equal(s.piste, exit.sign[1])
     assert.equal(s.altitude, Math.round(to.height))
-    assert.equal(s.resort, resort.sectors[id.split('/')[0]])
-    assert.ok(lift.rise > 360, id)
-    assert.ok(distance(from.point, points[0]) >= 12, id)
-    assert.ok(distance(to.point, points.at(-1)) >= 17, id)
-    assert.equal(graph.boarding(...from.point), lift)
-    assert.equal(graph.boarding(...to.point), null)
-    const sign = signs.find(p => p.lift === lift)
-    assert.ok(distance([sign.e, sign.n], points[0]) > 7)
-    for (let d = 0; d <= 45; d++) {
-      const ahead = exit.at(d)
-      assert.ok(distance([ahead.e, ahead.n], points.at(-1)) > 14, id)
-      for (const incoming of from.in) {
-        const q = incoming.at(incoming.length - d)
-        assert.ok(distance([q.e, q.n], points[0]) >= 11, incoming.id)
-      }
+    assert.equal(s.resort, resort.sectors[s.lift.split('/')[0]])
+    assert.ok(rise > 0, name)
+  }
+  for (const queue of graph.queues) {
+    const { from, to, points, exit, id } = queue
+    const base = graph.lifts.get(id)
+    assert.equal(base.number, queue.number)
+    assert.ok(distance(from.point, points[0]) <= 26, from.id)
+    assert.ok(distance(to.point, points.at(-1)) <= 48, to.id)
+    assert.ok(distance(from.point, points[0]) >= 5, from.id)
+    assert.ok(signs.some(p => p.lift === queue), id)
+    for (const preferred of [undefined, id]) {
+      const located = graph.boarding(...from.point, preferred)
+      assert.equal(located?.id, id)
+      assert.equal(located?.from.id, from.id)
+      assert.equal(located?.exit.id, exit.id)
     }
-    const p = exit.at(45)
-    assert.ok(course.ground(p.e, p.n) < to.height, id)
     for (const ride of rides) {
       const r = start('explore', course, ride)
-      advance(r, { lift: lift.number })
+      advance(r, { lift: queue.number })
       assert.equal(r.leg, 0)
       ;[r.x, r.s] = from.point
       r.air = 0
-      advance(r, { lift: lift.number })
+      advance(r, { lift: queue.number })
       assert.equal(r.leg, 1)
-      assert.equal(r.exit, s.departure)
-      assert.equal(r.label, exit.id)
+      assert.equal(r.exit, exit.id)
+      assert.equal(r.label, exit.sign ? exit.id : '')
       assert.equal(r.y, course.ground(...to.point))
       const q = exit.at(22)
       assert.ok(Math.cos(r.heading - Math.atan2(q.e - r.x, q.n - r.s)) > .999)
